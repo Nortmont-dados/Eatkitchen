@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forcast Caixa Eat KItchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── NORTMONT DESIGN SYSTEM ────────────────────────────────────────────── */
+:root {
+  --teal:      #0F4245;
+  --teal-mid:  #1a5c60;
+  --teal-light:#2a7a80;
+  --navy:      #011E3C;
+  --navy-mid:  #0a2e54;
+  --mint:      #E0EEE7;
+  --mint-dark: #c5dfd0;
+  --sage:      #A8CCA8;
+  --sage-light:#d4e8d4;
+  --ink:       #130F10;
+  --blue-mid:  #3F598C;
+  --blue-deep: #173164;
+  --success:   #2F8F6E;
+  --warning:   #C58B2A;
+  --danger:    #B33A3A;
+  --info:      #3F598C;
+  --white:     #FFFFFF;
+  --off-white: #F5F8F6;
+  --bg:        var(--navy);
+  --surface:   var(--navy-mid);
+  --surface2:  #0d2644;
+  --surface3:  #112f52;
+  --border:    rgba(168,204,168,.15);
+  --border-mid:rgba(168,204,168,.25);
+  --text:      var(--mint);
+  --text-dim:  rgba(224,238,231,.65);
+  --text-muted:rgba(224,238,231,.4);
+  --accent:    var(--teal);
+  --accent2:   var(--sage);
+  --green:     var(--success);
+  --red:       var(--danger);
+  --font: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Courier New', monospace;
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px;
+  --sp6:32px; --sp7:48px; --sp8:64px;
+  --r-sm:4px; --r-md:8px; --r-lg:14px; --r-xl:24px; --r-pill:999px;
+  --elev1: 0 1px 2px rgba(1,30,60,.08);
+  --elev2: 0 4px 12px rgba(1,30,60,.08);
+  --elev3: 0 10px 28px rgba(1,30,60,.12);
+  --elev4: 0 24px 60px rgba(1,30,60,.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 400;
+  min-height: 100vh;
+  user-select: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400'%3E%3Cpath d='M0 400 L0 280 L180 180 L260 240 L360 140 L440 200 L560 80 L680 160 L780 60 L900 140 L1020 40 L1140 120 L1260 30 L1380 100 L1440 70 L1440 400Z' fill='%230a2e54' opacity='0.6'/%3E%3Cpath d='M0 400 L0 320 L120 260 L200 300 L310 220 L420 270 L540 180 L640 230 L750 150 L870 210 L980 130 L1100 190 L1220 110 L1340 170 L1440 140 L1440 400Z' fill='%230d2644' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+}
+
+/* ─── LOADING OVERLAY ────────────────────────────────────────────────────── */
+#loading-overlay {
+  position: fixed; inset: 0;
+  background: var(--navy);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  transition: opacity .4s;
+}
+#loading-overlay.hidden { opacity: 0; pointer-events: none; }
+.loading-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(168,204,168,.2);
+  border-top-color: var(--sage);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+/* ─── HEADER ─────────────────────────────────────────────────────────────── */
+.header {
+  background: var(--navy);
+  border-bottom: 1px solid var(--border);
+  padding: 0 var(--sp6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: var(--elev2);
+}
+.header-brand { display: flex; align-items: center; gap: var(--sp4); }
+.logo-mark { width: 36px; height: 36px; flex-shrink: 0; }
+.header-wordmark { display: flex; flex-direction: column; gap: 1px; }
+.header-name { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--sage); line-height: 1; }
+.header-descriptor { font-size: 9px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); line-height: 1; }
+.header-divider { width: 1px; height: 28px; background: var(--border-mid); margin: 0 var(--sp4); }
+.header-page-title { font-size: 13px; font-weight: 500; color: var(--text-dim); letter-spacing: 0.01em; }
+.header-actions { display: flex; gap: var(--sp2); align-items: center; }
+
+/* DB status indicator */
+.db-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: rgba(15,66,69,.15);
+  letter-spacing: 0.03em;
+}
+.db-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background .3s, box-shadow .3s;
+}
+.db-dot.ok      { background: var(--success); box-shadow: 0 0 6px rgba(47,143,110,.5); }
+.db-dot.syncing { background: var(--warning);  box-shadow: 0 0 6px rgba(197,139,42,.5); animation: db-pulse .9s ease-in-out infinite; }
+.db-dot.error   { background: var(--danger);   box-shadow: 0 0 6px rgba(179,58,58,.5); }
+@keyframes db-pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+/* Buttons */
+.btn { font-family: var(--font); font-size: 12px; font-weight: 500; padding: 8px var(--sp5); border-radius: var(--r-pill); border: none; cursor: pointer; transition: all .18s; white-space: nowrap; }
+.btn-primary { background: var(--teal); color: var(--mint); border: 1.5px solid transparent; }
+.btn-primary:hover { background: var(--teal-mid); }
+.btn-outline { background: transparent; color: var(--sage); border: 1.5px solid var(--border-mid); }
+.btn-outline:hover { border-color: var(--sage); color: var(--mint); }
+
+/* ─── TABS ───────────────────────────────────────────────────────────────── */
+.tabs-nav { background: rgba(1,30,60,.85); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 var(--sp6); display: flex; overflow-x: auto; position: sticky; top: 60px; z-index: 150; }
+.tabs-nav::-webkit-scrollbar { height: 2px; }
+.tabs-nav::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
+.tab-btn { background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); padding: 14px var(--sp4); font-family: var(--font); font-size: 11px; font-weight: 500; letter-spacing: 0.03em; cursor: pointer; white-space: nowrap; transition: all .15s; }
+.tab-btn:hover { color: var(--text-dim); }
+.tab-btn.active { color: var(--sage); border-bottom-color: var(--sage); font-weight: 600; }
+.tab-btn.special { color: var(--teal-light); }
+.tab-btn.special.active { color: var(--mint); border-bottom-color: var(--teal-light); }
+
+/* ─── CONTENT ────────────────────────────────────────────────────────────── */
+.content { padding: var(--sp6); max-width: 1440px; margin: 0 auto; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── SECTION HEADER ─────────────────────────────────────────────────────── */
+.section-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--sp5); flex-wrap: wrap; gap: var(--sp3); }
+.section-left { display: flex; flex-direction: column; gap: 4px; }
+.eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-light); }
+.section-title { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; color: var(--mint); line-height: 1.15; }
+.section-badge { display: inline-flex; align-items: center; background: rgba(15,66,69,.4); border: 1px solid rgba(168,204,168,.2); color: var(--sage); font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 10px; border-radius: var(--r-pill); }
+.batch-hint { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(15,66,69,.2); border: 1px solid var(--border); border-radius: var(--r-pill); margin-top: 4px; }
+.batch-hint::before { content: '⌘'; font-size: 12px; color: var(--sage); }
+
+/* ─── TABLE ──────────────────────────────────────────────────────────────── */
+.table-wrap { background: rgba(10,46,84,.5); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: auto; box-shadow: var(--elev2); backdrop-filter: blur(4px); }
+table { width: 100%; border-collapse: collapse; min-width: 980px; }
+thead th { background: rgba(1,30,60,.8); padding: 11px 14px; text-align: right; font-size: 10px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap; position: sticky; top: 0; z-index: 2; }
+thead th:first-child { text-align: left; min-width: 240px; position: sticky; left: 0; z-index: 3; background: rgba(1,30,60,.95); }
+thead th.th-actions { width: 72px; text-align: center; }
+tbody tr { border-bottom: 1px solid rgba(168,204,168,.06); transition: background .1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(15,66,69,.2); }
+tbody td { padding: 8px 14px; text-align: right; vertical-align: middle; }
+tbody td:first-child { text-align: left; font-weight: 500; color: var(--text-dim); position: sticky; left: 0; background: rgba(10,46,84,.85); z-index: 1; border-right: 1px solid var(--border); backdrop-filter: blur(4px); }
+tbody tr:hover td:first-child { background: rgba(15,66,69,.5); }
+td.td-actions { text-align: center; padding: 4px 8px; white-space: nowrap; }
+
+/* ─── LABEL CELL ─────────────────────────────────────────────────────────── */
+.label-cell { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.label-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.label-input { flex: 1; background: rgba(15,66,69,.3); border: 1.5px solid var(--teal-light); border-radius: var(--r-md); color: var(--mint); font-family: var(--font); font-size: 13px; font-weight: 500; padding: 5px 10px; outline: none; width: 100%; min-width: 140px; }
+.label-input:focus { box-shadow: 0 0 0 3px rgba(15,66,69,.4); border-color: var(--sage); }
+
+/* ─── ROW ACTION BUTTONS ─────────────────────────────────────────────────── */
+.row-btn { background: none; border: none; cursor: pointer; padding: 4px 6px; border-radius: var(--r-sm); font-size: 14px; line-height: 1; transition: background .15s; }
+.row-btn:hover { background: rgba(168,204,168,.1); }
+.row-btn.edit   { color: var(--sage); }
+.row-btn.delete { color: var(--danger); }
+.row-btn.confirm{ color: var(--success); }
+.row-btn.cancel { color: var(--text-muted); }
+
+/* ─── ADD ROW BUTTON ─────────────────────────────────────────────────────── */
+.add-row-btn { display: flex; align-items: center; gap: var(--sp3); background: none; border: none; color: var(--teal-light); font-family: var(--font); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; padding: 12px 16px; width: 100%; text-align: left; border-top: 1px solid var(--border); transition: all .15s; }
+.add-row-btn:hover { background: rgba(15,66,69,.2); color: var(--sage); }
+.add-row-btn span { font-size: 18px; line-height: 1; }
+
+/* ─── CELL INPUT ─────────────────────────────────────────────────────────── */
+.cell-input { background: rgba(15,66,69,.15); border: 1px solid rgba(168,204,168,.15); border-radius: var(--r-md); color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; font-weight: 400; padding: 5px 8px; text-align: right; width: 100%; min-width: 90px; transition: all .12s; outline: none; cursor: pointer; }
+.cell-input:focus { border-color: var(--sage); background: rgba(15,66,69,.3); box-shadow: 0 0 0 2px rgba(168,204,168,.2); color: var(--mint); }
+.cell-input.has-value { color: var(--sage); }
+.cell-input.negative  { color: #e88; }
+.cell-input.selected  { border-color: var(--sage) !important; background: rgba(168,204,168,.15) !important; box-shadow: 0 0 0 2px rgba(168,204,168,.3) !important; color: var(--mint) !important; }
+
+/* ─── TOTAL ROW ──────────────────────────────────────────────────────────── */
+tr.total-row { background: rgba(15,66,69,.25) !important; }
+tr.total-row td { font-weight: 700; border-top: 1px solid rgba(168,204,168,.2); }
+tr.total-row td:first-child { color: var(--sage); background: rgba(15,66,69,.4) !important; }
+.total-value { font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.total-value.pos { color: var(--success); }
+.total-value.neg { color: #e88; }
+.formatted-value { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
+.dash { color: var(--border-mid); }
+
+/* ─── PROJEÇÃO CARDS ─────────────────────────────────────────────────────── */
+.proj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp4); margin-bottom: var(--sp5); }
+.proj-card { background: rgba(10,46,84,.6); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp5); box-shadow: var(--elev2); backdrop-filter: blur(4px); position: relative; overflow: hidden; }
+.proj-card::after { content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: radial-gradient(circle at top right, rgba(168,204,168,.06), transparent); pointer-events: none; }
+.proj-card-eyebrow { font-size: 9px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 6px; }
+.proj-card-value { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; margin-bottom: 4px; }
+.proj-card-value.pos { color: var(--success); }
+.proj-card-value.neg { color: #e88; }
+.proj-card-value.neutral { color: var(--sage); }
+.proj-card-sub { font-size: 11px; color: var(--text-muted); font-weight: 400; }
+
+/* ─── BAR CHART ──────────────────────────────────────────────────────────── */
+.saldo-bar-wrap { background: rgba(10,46,84,.6); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp5); margin-bottom: var(--sp5); box-shadow: var(--elev2); backdrop-filter: blur(4px); }
+.saldo-bar-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--sp5); }
+.saldo-bar-title { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.saldo-months { display: grid; grid-template-columns: repeat(12,1fr); gap: 4px; }
+.saldo-month { text-align: center; }
+.saldo-month-label { font-size: 9px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.05em; }
+.saldo-month-bar-wrap { height: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.saldo-month-bar { width: 22px; border-radius: 3px 3px 0 0; min-height: 3px; transition: height .3s; }
+.saldo-month-bar.pos { background: linear-gradient(to top, var(--teal), var(--teal-light)); }
+.saldo-month-bar.neg { background: linear-gradient(to bottom, #c66, #a33); border-radius: 0 0 3px 3px; }
+.saldo-month-value { font-family: var(--font-mono); font-size: 8px; color: var(--text-muted); margin-top: 5px; }
+
+/* ─── PROJ TABLE SECTIONS ────────────────────────────────────────────────── */
+.proj-table-section { margin-top: var(--sp5); }
+.proj-section-label { display: flex; align-items: center; gap: var(--sp3); margin-bottom: var(--sp3); }
+.proj-section-label-dot { width: 3px; height: 16px; border-radius: 2px; }
+.proj-section-label-text { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); }
+.dot-rec  { background: var(--success); }
+.dot-pag  { background: var(--danger); }
+.dot-sal  { background: var(--teal-light); }
+
+/* ─── BATCH TOOLBAR ──────────────────────────────────────────────────────── */
+#sel-badge { display: none; position: fixed; bottom: var(--sp6); left: 50%; transform: translateX(-50%); background: var(--navy-mid); border: 1px solid var(--border-mid); border-radius: var(--r-xl); padding: 12px 20px; align-items: center; gap: var(--sp4); box-shadow: var(--elev4); z-index: 500; white-space: nowrap; backdrop-filter: blur(12px); }
+#sel-badge.visible { display: flex; }
+.sel-count { font-size: 14px; font-weight: 700; color: var(--sage); }
+.sel-label { font-size: 12px; color: var(--text-muted); }
+.sel-input-wrap { display: flex; align-items: center; gap: var(--sp2); }
+.sel-value-input { background: rgba(15,66,69,.3); border: 1.5px solid var(--teal-light); border-radius: var(--r-md); color: var(--mint); font-family: var(--font-mono); font-size: 14px; font-weight: 600; padding: 7px 12px; text-align: right; width: 130px; outline: none; }
+.sel-value-input:focus { border-color: var(--sage); box-shadow: 0 0 0 2px rgba(168,204,168,.2); }
+.btn-apply { background: var(--teal); color: var(--mint); border: none; border-radius: var(--r-pill); padding: 8px 18px; font-family: var(--font); font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s; }
+.btn-apply:hover { background: var(--teal-mid); }
+.btn-clear-sel { background: none; border: 1px solid var(--border-mid); color: var(--text-muted); border-radius: var(--r-pill); padding: 7px 12px; font-family: var(--font); font-size: 12px; cursor: pointer; transition: all .15s; }
+.btn-clear-sel:hover { border-color: var(--danger); color: #e88; }
+.sel-divider { width: 1px; height: 24px; background: var(--border-mid); }
+.sel-tip { font-size: 10px; color: var(--text-muted); letter-spacing: 0.03em; }
+
+/* ─── TOAST ──────────────────────────────────────────────────────────────── */
+.saved-toast { position: fixed; bottom: var(--sp6); right: var(--sp6); background: var(--teal); color: var(--mint); padding: 10px 20px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; letter-spacing: 0.03em; opacity: 0; transform: translateY(8px); transition: all .25s; pointer-events: none; z-index: 600; box-shadow: var(--elev3); }
+.saved-toast.show { opacity: 1; transform: translateY(0); }
+.saved-toast.error { background: var(--danger); }
+
+/* ─── FOOTER ─────────────────────────────────────────────────────────────── */
+.nort-footer { text-align: center; padding: var(--sp7) 0 var(--sp5); color: var(--text-muted); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+
+
+/* ─── FORNECEDORES & VIEW TOGGLE ─────────────────────────────────────────── */
+.view-toggle { display:flex; gap:2px; background:rgba(1,30,60,.5); border:1px solid var(--border); border-radius:var(--r-pill); padding:3px; }
+.view-btn { border:none; border-radius:var(--r-pill); padding:5px 14px; font-family:var(--font); font-size:11px; font-weight:600; cursor:pointer; letter-spacing:.04em; transition:all .15s; background:none; color:var(--text-muted); }
+.view-btn.active { background:var(--teal); color:var(--mint); }
+.expand-btn { background:none; border:none; cursor:pointer; font-size:10px; width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; border-radius:3px; transition:all .15s; flex-shrink:0; }
+.expand-btn.has-forn { color:var(--teal-light); }
+.expand-btn.has-forn:hover { background:rgba(168,204,168,.12); color:var(--sage); }
+.expand-btn.no-forn { color:rgba(168,204,168,.18); }
+.expand-btn.no-forn:hover { color:var(--teal-light); background:rgba(15,66,69,.2); }
+.forn-count { font-size:9px; font-weight:600; color:var(--teal-light); background:rgba(15,66,69,.35); padding:1px 6px; border-radius:var(--r-pill); margin-left:4px; letter-spacing:.04em; flex-shrink:0; }
+tr.forn-row > td { background:rgba(2,10,30,.7) !important; border-bottom:1px solid rgba(168,204,168,.04) !important; }
+tr.forn-row > td:first-child { background:rgba(2,10,30,.85) !important; color:var(--text-muted) !important; font-weight:400 !important; border-right:1px solid rgba(168,204,168,.06) !important; }
+tr.forn-row:hover > td { background:rgba(5,18,48,.75) !important; }
+tr.forn-row:hover > td:first-child { background:rgba(5,18,48,.9) !important; }
+.forn-label-input { flex:1; background:rgba(5,20,50,.6); border:1px solid rgba(168,204,168,.1); border-radius:var(--r-sm); color:var(--text-dim); font-family:var(--font); font-size:11px; padding:3px 8px; outline:none; min-width:100px; max-width:190px; transition:all .15s; }
+.forn-label-input:focus { border-color:var(--teal-light); background:rgba(15,66,69,.25); color:var(--mint); }
+.cl-select { background:rgba(1,20,50,.6); border:1px solid var(--border); border-radius:var(--r-pill); font-family:var(--font); font-size:9px; font-weight:700; letter-spacing:.06em; padding:2px 7px; outline:none; cursor:pointer; text-transform:uppercase; transition:all .15s; color:var(--text-muted); }
+.cl-select:focus { border-color:var(--teal-light); }
+.cl-select option { background:#0a2e54; }
+.cl-select.cl-Dinarte { color:#5ecfa0; border-color:rgba(47,143,110,.5); background:rgba(47,143,110,.1); }
+.cl-select.cl-Cais    { color:#8aadde; border-color:rgba(63,89,140,.5);  background:rgba(63,89,140,.1); }
+.cl-select.cl-NH      { color:#e8b85c; border-color:rgba(197,139,42,.5); background:rgba(197,139,42,.1); }
+.cl-select.cl-ADM     { color:#7fcfd4; border-color:rgba(15,66,69,.7);   background:rgba(15,66,69,.25); }
+.cl-select.cl-Barra   { color:#e88;    border-color:rgba(179,58,58,.5);  background:rgba(179,58,58,.1); }
+.add-forn-btn { display:flex; align-items:center; gap:var(--sp3); background:none; border:none; cursor:pointer; font-family:var(--font); font-size:12px; font-weight:600; color:var(--teal-light); padding:10px 14px 10px 40px; letter-spacing:.05em; width:100%; transition:all .15s; border-top:1px solid var(--border); }
+.add-forn-btn:hover { background:rgba(15,66,69,.2); color:var(--sage); }
+tr.has-forn > td:first-child .label-text { font-weight:600; }
+.cat-auto { font-size:9px; color:var(--teal-light); opacity:.6; margin-left:4px; font-style:italic; }
+
+@media (max-width: 1100px) { .proj-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 700px) {
+  .proj-grid { grid-template-columns: 1fr; }
+  .saldo-months { grid-template-columns: repeat(6,1fr); }
+  #sel-badge { left: 16px; right: 16px; transform: none; flex-wrap: wrap; border-radius: var(--r-lg); }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── LOADING OVERLAY ──────────────────────────────────────────────────── -->
+<div id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Carregando dados salvos…</div>
+</div>
+
+<!-- ─── HEADER ──────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="header-brand">
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 28 L10 18 L13 22 L17 14 L20 19 L24 10 L28 16 L32 8"
+            stroke="#A8CCA8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M10 28 L10 18 M17 28 L17 14 M24 28 L24 10"
+            stroke="#A8CCA8" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+    </svg>
+    <div class="header-wordmark">
+      <span class="header-name">Nortmont</span>
+      <span class="header-descriptor">Consultoria em Negócios</span>
+    </div>
+    <div class="header-divider"></div>
+    <span class="header-page-title">Forcast Caixa Eat KItchen</span>
+  </div>
+  <div class="header-actions">
+    <div class="db-status" id="db-status-badge">
+      <div class="db-dot syncing" id="db-dot"></div>
+      <span id="db-status-text">Conectando…</span>
+    </div>
+    <button class="btn btn-outline" onclick="saveData()" style="margin-left:6px" title="Forçar sincronização completa com Google Sheets">⟳ Sync</button>
+    <button class="btn btn-outline" onclick="clearAll()">Restaurar</button>
+  </div>
+</div>
+
+<!-- ─── TABS ─────────────────────────────────────────────────────────────── -->
+<div class="tabs-nav">
+  <button class="tab-btn active"  onclick="switchTab('recebimentos')">Recebimentos</button>
+  <button class="tab-btn"         onclick="switchTab('deducoes')">Deduções</button>
+  <button class="tab-btn"         onclick="switchTab('impostos')">Impostos</button>
+  <button class="tab-btn"         onclick="switchTab('custo-servico')">Custo da Mercadoria</button>
+  <button class="tab-btn"         onclick="switchTab('desp-pessoas')">Despesas de Pessoas</button>
+  <button class="tab-btn"         onclick="switchTab('desp-admin')">Despesas Adm.</button>
+  <button class="tab-btn"         onclick="switchTab('desp-marketing')">Despesas com Marketing</button>
+  <button class="tab-btn"         onclick="switchTab('imposto-lucro')">Impostos após o Lucro</button>
+  <button class="tab-btn"         onclick="switchTab('desp-societarias')">Dívidas e Financiamentos</button>
+  <button class="tab-btn"         onclick="switchTab('desp-financeiras')">Despesas Financeiras</button>
+  <button class="tab-btn"         onclick="switchTab('investimentos')">Investimentos</button>
+  <button class="tab-btn special" onclick="switchTab('projecao')">▲ Projeção de Caixa</button>
+</div>
+
+<!-- ─── PANELS ───────────────────────────────────────────────────────────── -->
+<div class="content">
+  <div id="tab-recebimentos"     class="tab-panel active"></div>
+  <div id="tab-deducoes"         class="tab-panel"></div>
+  <div id="tab-impostos"         class="tab-panel"></div>
+  <div id="tab-custo-servico"    class="tab-panel"></div>
+  <div id="tab-desp-pessoas"     class="tab-panel"></div>
+  <div id="tab-desp-admin"       class="tab-panel"></div>
+  <div id="tab-desp-marketing"   class="tab-panel"></div>
+  <div id="tab-imposto-lucro"    class="tab-panel"></div>
+  <div id="tab-desp-societarias" class="tab-panel"></div>
+  <div id="tab-investimentos"    class="tab-panel"></div>
+
+  <div id="tab-desp-financeiras"    class="tab-panel"></div>
+  <!-- PROJEÇÃO -->
+  <div id="tab-projecao" class="tab-panel">
+    <div class="section-header">
+      <div class="section-left">
+        <span class="eyebrow">Visão consolidada</span>
+        <div class="section-title">Projeção de Caixa</div>
+      </div>
+      <span class="section-badge">Atualização automática</span>
+    </div>
+    <div class="proj-grid" id="proj-summary"></div>
+    <div class="saldo-bar-wrap">
+      <div class="saldo-bar-header">
+        <span class="saldo-bar-title">Saldo Mensal do Caixa</span>
+      </div>
+      <div class="saldo-months" id="saldo-bars"></div>
+    </div>
+    <div class="proj-table-section">
+      <div class="proj-section-label">
+        <div class="proj-section-label-dot dot-rec"></div>
+        <span class="proj-section-label-text">Recebimentos</span>
+      </div>
+      <div class="table-wrap"><table><thead><tr id="proj-head-rec"></tr></thead><tbody id="proj-body-rec"></tbody></table></div>
+    </div>
+    <div class="proj-table-section">
+      <div class="proj-section-label">
+        <div class="proj-section-label-dot dot-pag"></div>
+        <span class="proj-section-label-text">Contas a Pagar</span>
+      </div>
+      <div class="table-wrap"><table><thead><tr id="proj-head-pag"></tr></thead><tbody id="proj-body-pag"></tbody></table></div>
+    </div>
+    <div class="proj-table-section">
+      <div class="proj-section-label">
+        <div class="proj-section-label-dot dot-sal"></div>
+        <span class="proj-section-label-text">Saldo de Caixa</span>
+      </div>
+      <div class="table-wrap"><table><thead><tr id="proj-head-sal"></tr></thead><tbody id="proj-body-sal"></tbody></table></div>
+    </div>
+    <div class="nort-footer">Nortmont · Consultoria em Negócios · DFC 2026</div>
+  </div>
+</div>
+
+<!-- BATCH TOOLBAR -->
+<div id="sel-badge">
+  <span class="sel-count" id="sel-count">0</span>
+  <span class="sel-label">células selecionadas</span>
+  <div class="sel-divider"></div>
+  <div class="sel-input-wrap">
+    <input id="sel-value" class="sel-value-input" type="text" placeholder="0,00"
+      onkeydown="if(event.key==='Enter')applyBatch()" onfocus="this.select()" />
+    <button class="btn-apply" onclick="applyBatch()">Aplicar</button>
+  </div>
+  <div class="sel-divider"></div>
+  <button class="btn-clear-sel" onclick="clearSelection()">✕ Limpar</button>
+  <span class="sel-tip">Enter · Esc</span>
+</div>
+
+<div class="saved-toast" id="toast"></div>
+
+<!-- ─── JAVASCRIPT ────────────────────────────────────────────────────────── -->
+<script>
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CONFIGURAÇÃO — Google Sheets via fetch (abre HTML direto no navegador)
+// ═══════════════════════════════════════════════════════════════════════════
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwnhNQxB44U0881X7c2p5M7BuWWlXR4WUIly5TXR7j2jaNIAEqtZ14hTH4eN-TV2NE/exec';
+const GAS_CONNECTED = !!GAS_URL;
+
+// ─── STATUS DA CONEXÃO ────────────────────────────────────────────────────────
+function setDbStatus(st, text) {
+  const dot  = document.getElementById('db-dot');
+  const span = document.getElementById('db-status-text');
+  if (!dot || !span) return;
+  dot.className = 'db-dot ' + st;
+  span.textContent = text;
+}
+
+// ─── HELPER: POST para o Apps Script via fetch ────────────────────────────────
+async function dbPost(action, params) {
+  if (!GAS_URL) { console.warn('[DB] URL não configurada'); return; }
+  setDbStatus('syncing', 'Sincronizando…');
+  try {
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action, ...params }),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+    });
+    const data = await res.json();
+    if (data && data.error) {
+      console.error('[DB]', action, data.error);
+      setDbStatus('error', 'Erro ao salvar');
+      showToast('⚠ Erro no banco: ' + data.error, true);
+    } else {
+      setDbStatus('ok', 'Google Sheets ✓');
+    }
+    return data;
+  } catch(e) {
+    console.error('[DB] FAIL', action, e);
+    setDbStatus('error', 'Erro de conexão');
+    showToast('⚠ Falha de sincronização', true);
+  }
+}
+
+// Fire-and-forget wrapper (mantém compatibilidade com chamadas existentes)
+function dbRun(action, params) {
+  dbPost(action, params).catch(e => console.error('[DB]', e));
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CONSTANTES
+// ═══════════════════════════════════════════════════════════════════════════
+const MONTHS      = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MONTHS_FULL = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const CENTROS_LUCRO = ['Dinarte', 'Cais', 'NH', 'ADM', 'Barra'];
+
+const SHEET_META = {
+  'recebimentos':     { label:'Recebimentos',              eyebrow:'Entradas de caixa',            badge:'Origens de receita',           colLabel:'Origem' },
+  'deducoes':         { label:'Deduções',                  eyebrow:'Descontos sobre receita',       badge:'Reduções da receita bruta',     colLabel:'Descrição' },
+  'impostos':         { label:'Impostos',                  eyebrow:'Tributos sobre receita',        badge:'Carga tributária operacional',  colLabel:'Descrição' },
+  'custo-servico':    { label:'Custo da Mercadoria Vendida', eyebrow:'Despesas operacionais diretas', badge:'CMV — Custo da Mercadoria Vendida', colLabel:'Descrição' },
+  'desp-pessoas':     { label:'Despesas de Pessoas',       eyebrow:'Folha de pagamento e encargos', badge:'Recursos humanos',             colLabel:'Descrição' },
+  'desp-admin':       { label:'Despesas Administrativas',  eyebrow:'Custos fixos de estrutura',     badge:'Overhead administrativo',      colLabel:'Descrição' },
+  'desp-marketing':   { label:'Despesas com Marketing',    eyebrow:'Comunicação e vendas',          badge:'Aquisição e branding',         colLabel:'Despesa' },
+  'imposto-lucro':    { label:'Impostos após o Lucro',     eyebrow:'IRPJ e CSLL',                   badge:'Tributação sobre resultado',   colLabel:'Imposto' },
+  'desp-societarias': { label:'Dívidas e Financiamentos',   eyebrow:'Dívidas, empréstimos e financiamentos', badge:'Dívidas e Financiamentos',     colLabel:'Item' },
+  'desp-financeiras': { label:'Despesas Financeiras', eyebrow:'IOF e tarifas bancárias', badge:'Custos financeiros', colLabel:'Descrição' },
+    'investimentos':    { label:'Investimentos',             eyebrow:'Aplicações e aportes de capital',badge:'Capex e investimentos',       colLabel:'Investimento' },
+};
+
+// Dados padrão — carregados quando não há dados locais salvos
+const DEFAULT_ROWS = {
+  'recebimentos': [],
+  'deducoes': [],
+  'impostos': [],
+  'custo-servico': [],
+  'desp-pessoas': [{"key":"cat_0081","label":"7.2.1 SALÁRIO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0001","label":"ANDRÉ LUIZ DE SÁ MONTEIRO","centroLucro":"Dinarte","values":[0,0,0,0,0,-1731.32,-1731.32,-1731.32,-1731.32,-1731.32,-1731.32,-1731.32]},{"key":"f_0002","label":"ANDRESSA MEDEIROS NOGUEIRA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1465.98,-1465.98,-1465.98,-1465.98,-1465.98,-1465.98,-1465.98]},{"key":"f_0003","label":"FRANCISCO DE PAULA AVILA NETO","centroLucro":"Dinarte","values":[0,0,0,0,0,-2457.93,-2457.93,-2457.93,-2457.93,-2457.93,-2457.93,-2457.93]},{"key":"f_0004","label":"GHYORGIA ALEXIA DA SILVA DOS REIS","centroLucro":"Dinarte","values":[0,0,0,0,0,-2179.75,-2179.75,-2179.75,-2179.75,-2179.75,-2179.75,-2179.75]},{"key":"f_0005","label":"HANNA FRANCIELY DA SILVA BERNARDES","centroLucro":"Dinarte","values":[0,0,0,0,0,-531.67,-531.67,-531.67,-531.67,-531.67,-531.67,-531.67]},{"key":"f_0006","label":"JOÃO VITOR DA ROSA DURANTE","centroLucro":"Dinarte","values":[0,0,0,0,0,-106.63,-106.63,-106.63,-106.63,-106.63,-106.63,-106.63]},{"key":"f_0007","label":"JOSUE DA SILVA GOULART","centroLucro":"Dinarte","values":[0,0,0,0,0,-2217.57,-2217.57,-2217.57,-2217.57,-2217.57,-2217.57,-2217.57]},{"key":"f_0008","label":"JULIA RODRIGUES DA SILVA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1479.57,-1479.57,-1479.57,-1479.57,-1479.57,-1479.57,-1479.57]},{"key":"f_0009","label":"KHADIM THIAW","centroLucro":"Dinarte","values":[0,0,0,0,0,-3347.78,-3347.78,-3347.78,-3347.78,-3347.78,-3347.78,-3347.78]},{"key":"f_0010","label":"LANNI LOURENCO BRAGA DA SILVA","centroLucro":"Dinarte","values":[0,0,0,0,0,-672.08,-672.08,-672.08,-672.08,-672.08,-672.08,-672.08]},{"key":"f_0011","label":"LUFT RAHMAN KHAZIZADAH","centroLucro":"Dinarte","values":[0,0,0,0,0,-45.68,-45.68,-45.68,-45.68,-45.68,-45.68,-45.68]},{"key":"f_0012","label":"MARCELO DA MOTTA LEMES","centroLucro":"Dinarte","values":[0,0,0,0,0,-2092.11,-2092.11,-2092.11,-2092.11,-2092.11,-2092.11,-2092.11]},{"key":"f_0013","label":"PABLO DA SILVA PEREIRA","centroLucro":"Dinarte","values":[0,0,0,0,0,-2427.47,-2427.47,-2427.47,-2427.47,-2427.47,-2427.47,-2427.47]},{"key":"f_0014","label":"PAULO HENRIQUE DERMAO DOS SANTOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-995.68,-995.68,-995.68,-995.68,-995.68,-995.68,-995.68]},{"key":"f_0015","label":"PEDRO HENRIQUE PEREIRA ANTUNES","centroLucro":"Dinarte","values":[0,0,0,0,0,-885.75,-885.75,-885.75,-885.75,-885.75,-885.75,-885.75]},{"key":"f_0016","label":"RAMIRO CHIAPPETTA FIGUEIREDO","centroLucro":"Dinarte","values":[0,0,0,0,0,-2380.47,-2380.47,-2380.47,-2380.47,-2380.47,-2380.47,-2380.47]},{"key":"f_0017","label":"SALARIOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-11571.6,-11571.6,-11571.6,-11571.6,-11571.6,-11571.6,-11571.6]},{"key":"f_0018","label":"SALRIOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-907.0,-907.0,-907.0,-907.0,-907.0,-907.0,-907.0]},{"key":"f_0019","label":"TATIANE GONCALVES DAS DORES","centroLucro":"Dinarte","values":[0,0,0,0,0,-63.25,-63.25,-63.25,-63.25,-63.25,-63.25,-63.25]},{"key":"f_0020","label":"WAGNER SANTANNA DA SILVA","centroLucro":"Dinarte","values":[0,0,0,0,0,-105.0,-105.0,-105.0,-105.0,-105.0,-105.0,-105.0]},{"key":"f_0021","label":"CARLA CRISTIANE CORREA CONCEICAO","centroLucro":"NH","values":[0,0,0,0,0,-1623.67,-1623.67,-1623.67,-1623.67,-1623.67,-1623.67,-1623.67]},{"key":"f_0022","label":"CAROLINE BERBIGIER LUIZ","centroLucro":"NH","values":[0,0,0,0,0,-1689.67,-1689.67,-1689.67,-1689.67,-1689.67,-1689.67,-1689.67]},{"key":"f_0023","label":"CRISTIAN DOS SANTOS OLIVEIRA","centroLucro":"NH","values":[0,0,0,0,0,-3007.41,-3007.41,-3007.41,-3007.41,-3007.41,-3007.41,-3007.41]},{"key":"f_0024","label":"ESTER OLIVEIRA DE OLIVEIRA","centroLucro":"NH","values":[0,0,0,0,0,-1935.33,-1935.33,-1935.33,-1935.33,-1935.33,-1935.33,-1935.33]},{"key":"f_0025","label":"FERNANDA BUENO MARCOLAN","centroLucro":"NH","values":[0,0,0,0,0,-1463.0,-1463.0,-1463.0,-1463.0,-1463.0,-1463.0,-1463.0]},{"key":"f_0026","label":"JANAINA FABIANA CORREA","centroLucro":"NH","values":[0,0,0,0,0,-1495.0,-1495.0,-1495.0,-1495.0,-1495.0,-1495.0,-1495.0]},{"key":"f_0027","label":"JESLAY DA SILVA AGOSTINHO","centroLucro":"NH","values":[0,0,0,0,0,-632.67,-632.67,-632.67,-632.67,-632.67,-632.67,-632.67]},{"key":"f_0028","label":"MARCO ROSA RODRIGUES","centroLucro":"NH","values":[0,0,0,0,0,-425.61,-425.61,-425.61,-425.61,-425.61,-425.61,-425.61]},{"key":"f_0029","label":"MARIANA FLORES","centroLucro":"NH","values":[0,0,0,0,0,-712.33,-712.33,-712.33,-712.33,-712.33,-712.33,-712.33]},{"key":"f_0030","label":"NATASHA DANIELA ZAMBRANO OLIVEROS","centroLucro":"NH","values":[0,0,0,0,0,-1134.33,-1134.33,-1134.33,-1134.33,-1134.33,-1134.33,-1134.33]},{"key":"f_0031","label":"OSCAR ARTHUR GERNHARDT NETO","centroLucro":"NH","values":[0,0,0,0,0,-463.81,-463.81,-463.81,-463.81,-463.81,-463.81,-463.81]},{"key":"f_0032","label":"RENAN WILLIAN KONRATH MOURA","centroLucro":"NH","values":[0,0,0,0,0,-1626.0,-1626.0,-1626.0,-1626.0,-1626.0,-1626.0,-1626.0]},{"key":"f_0033","label":"SABRINA MARTINS CORREA","centroLucro":"NH","values":[0,0,0,0,0,-1194.33,-1194.33,-1194.33,-1194.33,-1194.33,-1194.33,-1194.33]},{"key":"f_0034","label":"SALARIOS","centroLucro":"NH","values":[0,0,0,0,0,-2662.47,-2662.47,-2662.47,-2662.47,-2662.47,-2662.47,-2662.47]},{"key":"f_0035","label":"SHEILA ANTUNES REIS","centroLucro":"NH","values":[0,0,0,0,0,-503.33,-503.33,-503.33,-503.33,-503.33,-503.33,-503.33]},{"key":"f_0036","label":"TOBIAS ALANO SCHAEFER","centroLucro":"NH","values":[0,0,0,0,0,-1868.67,-1868.67,-1868.67,-1868.67,-1868.67,-1868.67,-1868.67]},{"key":"f_0037","label":"VANESSA DA SILVA RAMOS","centroLucro":"NH","values":[0,0,0,0,0,-57.67,-57.67,-57.67,-57.67,-57.67,-57.67,-57.67]},{"key":"f_0038","label":"ALEXSANDRO AVALY SOUZA","centroLucro":"Barra","values":[0,0,0,0,0,-1538.33,-1538.33,-1538.33,-1538.33,-1538.33,-1538.33,-1538.33]},{"key":"f_0039","label":"FELIPE EMANOEL DE OLIVEIRA FLORES","centroLucro":"Barra","values":[0,0,0,0,0,-1042.33,-1042.33,-1042.33,-1042.33,-1042.33,-1042.33,-1042.33]},{"key":"f_0040","label":"FRANCISCO DE PAULA AVILA NETO","centroLucro":"Barra","values":[0,0,0,0,0,-333.33,-333.33,-333.33,-333.33,-333.33,-333.33,-333.33]},{"key":"f_0041","label":"GABRIEL MACHADO NUNES","centroLucro":"Barra","values":[0,0,0,0,0,-3014.33,-3014.33,-3014.33,-3014.33,-3014.33,-3014.33,-3014.33]},{"key":"f_0042","label":"JOÃO VITOR DA ROSA DURANTE","centroLucro":"Barra","values":[0,0,0,0,0,-106.63,-106.63,-106.63,-106.63,-106.63,-106.63,-106.63]},{"key":"f_0043","label":"LEANDRO CORREA DA SILVA","centroLucro":"Barra","values":[0,0,0,0,0,-1288.0,-1288.0,-1288.0,-1288.0,-1288.0,-1288.0,-1288.0]},{"key":"f_0044","label":"LEONARDO DUARTE DE OLIVEIRA","centroLucro":"Barra","values":[0,0,0,0,0,-1947.0,-1947.0,-1947.0,-1947.0,-1947.0,-1947.0,-1947.0]},{"key":"f_0045","label":"MARISOL DE OLIVEIRA NOLASCO","centroLucro":"Barra","values":[0,0,0,0,0,-894.67,-894.67,-894.67,-894.67,-894.67,-894.67,-894.67]},{"key":"f_0046","label":"SALARIOS","centroLucro":"Barra","values":[0,0,0,0,0,-2116.33,-2116.33,-2116.33,-2116.33,-2116.33,-2116.33,-2116.33]},{"key":"f_0047","label":"VICTORIA ELLYS DI MARTINO MELLA","centroLucro":"Barra","values":[0,0,0,0,0,-990.0,-990.0,-990.0,-990.0,-990.0,-990.0,-990.0]},{"key":"f_0048","label":"ARTUR GUILHERME RIBEIRO EVANGELISTA","centroLucro":"Cais","values":[0,0,0,0,0,-2523.67,-2523.67,-2523.67,-2523.67,-2523.67,-2523.67,-2523.67]},{"key":"f_0049","label":"CIRE DIOP","centroLucro":"Cais","values":[0,0,0,0,0,-2374.67,-2374.67,-2374.67,-2374.67,-2374.67,-2374.67,-2374.67]},{"key":"f_0050","label":"GUILHERME GONCALVES FLORIANO","centroLucro":"Cais","values":[0,0,0,0,0,-2883.33,-2883.33,-2883.33,-2883.33,-2883.33,-2883.33,-2883.33]},{"key":"f_0051","label":"JOAO VICTOR RODRIGUES FURTADO","centroLucro":"Cais","values":[0,0,0,0,0,-3415.09,-3415.09,-3415.09,-3415.09,-3415.09,-3415.09,-3415.09]},{"key":"f_0052","label":"KHADIM THIAW","centroLucro":"Cais","values":[0,0,0,0,0,-500.0,-500.0,-500.0,-500.0,-500.0,-500.0,-500.0]},{"key":"f_0053","label":"LAURO RODRIGUES CARVALHO","centroLucro":"Cais","values":[0,0,0,0,0,-3245.67,-3245.67,-3245.67,-3245.67,-3245.67,-3245.67,-3245.67]},{"key":"f_0054","label":"LUIZ HENRIQUE AVALY SOUZA","centroLucro":"Cais","values":[0,0,0,0,0,-2153.33,-2153.33,-2153.33,-2153.33,-2153.33,-2153.33,-2153.33]},{"key":"f_0055","label":"MIRIAM PAZ LIMA","centroLucro":"Cais","values":[0,0,0,0,0,-1247.15,-1247.15,-1247.15,-1247.15,-1247.15,-1247.15,-1247.15]},{"key":"f_0056","label":"PATRICIA TORRES CANDIDO","centroLucro":"Cais","values":[0,0,0,0,0,-2941.13,-2941.13,-2941.13,-2941.13,-2941.13,-2941.13,-2941.13]},{"key":"f_0057","label":"SALARIOS","centroLucro":"Cais","values":[0,0,0,0,0,-27643.5,-27643.5,-27643.5,-27643.5,-27643.5,-27643.5,-27643.5]},{"key":"f_0058","label":"ANDERSON FERREIRA ESCOLANTE","centroLucro":"ADM","values":[0,0,0,0,0,-400.67,-400.67,-400.67,-400.67,-400.67,-400.67,-400.67]},{"key":"f_0059","label":"ANDERSON RODRIGO FACCIO","centroLucro":"ADM","values":[0,0,0,0,0,-1943.33,-1943.33,-1943.33,-1943.33,-1943.33,-1943.33,-1943.33]},{"key":"f_0060","label":"BIANCA BIACHI MARIAN","centroLucro":"ADM","values":[0,0,0,0,0,-3136.33,-3136.33,-3136.33,-3136.33,-3136.33,-3136.33,-3136.33]},{"key":"f_0061","label":"DEBORA DA ROSA BRASIL","centroLucro":"ADM","values":[0,0,0,0,0,-2877.83,-2877.83,-2877.83,-2877.83,-2877.83,-2877.83,-2877.83]},{"key":"f_0062","label":"DEBORA DE MOURA MEDEIROS","centroLucro":"ADM","values":[0,0,0,0,0,-1574.33,-1574.33,-1574.33,-1574.33,-1574.33,-1574.33,-1574.33]},{"key":"f_0063","label":"DOUGLAS DE SOUZA","centroLucro":"ADM","values":[0,0,0,0,0,-5380.0,-5380.0,-5380.0,-5380.0,-5380.0,-5380.0,-5380.0]},{"key":"f_0064","label":"FELIPE EMANOEL DE OLIVEIRA FLORES","centroLucro":"ADM","values":[0,0,0,0,0,-1348.33,-1348.33,-1348.33,-1348.33,-1348.33,-1348.33,-1348.33]},{"key":"f_0065","label":"FRANCINE MÜLLER DOS SANTOS","centroLucro":"ADM","values":[0,0,0,0,0,-192.66,-192.66,-192.66,-192.66,-192.66,-192.66,-192.66]},{"key":"f_0066","label":"GABRIELA LEIVAS COUTO","centroLucro":"ADM","values":[0,0,0,0,0,-1686.67,-1686.67,-1686.67,-1686.67,-1686.67,-1686.67,-1686.67]},{"key":"f_0067","label":"JESLAY DA SILVA AGOSTINHO","centroLucro":"ADM","values":[0,0,0,0,0,-526.33,-526.33,-526.33,-526.33,-526.33,-526.33,-526.33]},{"key":"f_0068","label":"JOAO JUNIOR DA SILVA BERTO","centroLucro":"ADM","values":[0,0,0,0,0,-5192.67,-5192.67,-5192.67,-5192.67,-5192.67,-5192.67,-5192.67]},{"key":"f_0069","label":"LUFT RAHMAN KHAZIZADAH","centroLucro":"ADM","values":[0,0,0,0,0,-2624.67,-2624.67,-2624.67,-2624.67,-2624.67,-2624.67,-2624.67]},{"key":"f_0070","label":"MARCELO DA MOTTA LEMES","centroLucro":"ADM","values":[0,0,0,0,0,-1857.67,-1857.67,-1857.67,-1857.67,-1857.67,-1857.67,-1857.67]},{"key":"f_0071","label":"MARINES SAHIDE GUSTAFSON MACHADO","centroLucro":"ADM","values":[0,0,0,0,0,-880.45,-880.45,-880.45,-880.45,-880.45,-880.45,-880.45]},{"key":"f_0072","label":"MATHEUS PERUGINI PEREIRA","centroLucro":"ADM","values":[0,0,0,0,0,-1498.67,-1498.67,-1498.67,-1498.67,-1498.67,-1498.67,-1498.67]},{"key":"f_0073","label":"PAOLA COSTA FERNANDES","centroLucro":"ADM","values":[0,0,0,0,0,-467.33,-467.33,-467.33,-467.33,-467.33,-467.33,-467.33]},{"key":"f_0074","label":"POLIANA DICKMANN DE LIMA LUNKES","centroLucro":"ADM","values":[0,0,0,0,0,-4197.67,-4197.67,-4197.67,-4197.67,-4197.67,-4197.67,-4197.67]},{"key":"f_0075","label":"RYAN BARBOSA OLIVEIRA","centroLucro":"ADM","values":[0,0,0,0,0,-2636.42,-2636.42,-2636.42,-2636.42,-2636.42,-2636.42,-2636.42]},{"key":"f_0076","label":"SALARIOS","centroLucro":"ADM","values":[0,0,0,0,0,-9301.33,-9301.33,-9301.33,-9301.33,-9301.33,-9301.33,-9301.33]},{"key":"f_0077","label":"SUELEN DE VARGAS MACHADO","centroLucro":"ADM","values":[0,0,0,0,0,-2703.0,-2703.0,-2703.0,-2703.0,-2703.0,-2703.0,-2703.0]},{"key":"f_0078","label":"TATIANE GONCALVES DAS DORES","centroLucro":"ADM","values":[0,0,0,0,0,-4012.67,-4012.67,-4012.67,-4012.67,-4012.67,-4012.67,-4012.67]},{"key":"f_0079","label":"TEILOR ALISON DIAS ALVES","centroLucro":"ADM","values":[0,0,0,0,0,-3173.67,-3173.67,-3173.67,-3173.67,-3173.67,-3173.67,-3173.67]},{"key":"f_0080","label":"THAYLER NUNES ALVES","centroLucro":"ADM","values":[0,0,0,0,0,-391.43,-391.43,-391.43,-391.43,-391.43,-391.43,-391.43]}]},{"key":"cat_0140","label":"7.2.27 ADIANTAMENTO DE SALÁRIO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0082","label":"ANDRÉ LUIZ DE SÁ MONTEIRO","centroLucro":"Dinarte","values":[0,0,0,0,0,-720.0,-720.0,-720.0,-720.0,-720.0,-720.0,-720.0]},{"key":"f_0083","label":"ANDRESSA MEDEIROS NOGUEIRA","centroLucro":"Dinarte","values":[0,0,0,0,0,-572.33,-572.33,-572.33,-572.33,-572.33,-572.33,-572.33]},{"key":"f_0084","label":"FELIPE EMANOEL DE OLIVEIRA FLORES","centroLucro":"Dinarte","values":[0,0,0,0,0,-519.83,-519.83,-519.83,-519.83,-519.83,-519.83,-519.83]},{"key":"f_0085","label":"FRANCISCO DE PAULA AVILA NETO","centroLucro":"Dinarte","values":[0,0,0,0,0,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33]},{"key":"f_0086","label":"GHYORGIA ALEXIA DA SILVA DOS REIS","centroLucro":"Dinarte","values":[0,0,0,0,0,-800.0,-800.0,-800.0,-800.0,-800.0,-800.0,-800.0]},{"key":"f_0087","label":"JOSUE DA SILVA GOULART","centroLucro":"Dinarte","values":[0,0,0,0,0,-720.0,-720.0,-720.0,-720.0,-720.0,-720.0,-720.0]},{"key":"f_0088","label":"JULIA RODRIGUES DA SILVA","centroLucro":"Dinarte","values":[0,0,0,0,0,-520.0,-520.0,-520.0,-520.0,-520.0,-520.0,-520.0]},{"key":"f_0089","label":"KHADIM THIAW","centroLucro":"Dinarte","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]},{"key":"f_0090","label":"PABLO DA SILVA PEREIRA","centroLucro":"Dinarte","values":[0,0,0,0,0,-911.67,-911.67,-911.67,-911.67,-911.67,-911.67,-911.67]},{"key":"f_0091","label":"PAULO HENRIQUE DERMAO DOS SANTOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-480.0,-480.0,-480.0,-480.0,-480.0,-480.0,-480.0]},{"key":"f_0092","label":"PEDRO HENRIQUE PEREIRA ANTUNES","centroLucro":"Dinarte","values":[0,0,0,0,0,-306.67,-306.67,-306.67,-306.67,-306.67,-306.67,-306.67]},{"key":"f_0093","label":"RAMIRO CHIAPPETTA FIGUEIREDO","centroLucro":"Dinarte","values":[0,0,0,0,0,-666.67,-666.67,-666.67,-666.67,-666.67,-666.67,-666.67]},{"key":"f_0094","label":"SALARIOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-3550.67,-3550.67,-3550.67,-3550.67,-3550.67,-3550.67,-3550.67]},{"key":"f_0095","label":"CARLA CRISTIANE CORREA CONCEICAO","centroLucro":"NH","values":[0,0,0,0,0,-336.0,-336.0,-336.0,-336.0,-336.0,-336.0,-336.0]},{"key":"f_0096","label":"CAROLINE BERBIGIER LUIZ","centroLucro":"NH","values":[0,0,0,0,0,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33]},{"key":"f_0097","label":"ESTER OLIVEIRA DE OLIVEIRA","centroLucro":"NH","values":[0,0,0,0,0,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33]},{"key":"f_0098","label":"FERNANDA BUENO MARCOLAN","centroLucro":"NH","values":[0,0,0,0,0,-400.0,-400.0,-400.0,-400.0,-400.0,-400.0,-400.0]},{"key":"f_0099","label":"JANAINA FABIANA CORREA","centroLucro":"NH","values":[0,0,0,0,0,-337.0,-337.0,-337.0,-337.0,-337.0,-337.0,-337.0]},{"key":"f_0100","label":"MARIANA FLORES","centroLucro":"NH","values":[0,0,0,0,0,-266.67,-266.67,-266.67,-266.67,-266.67,-266.67,-266.67]},{"key":"f_0101","label":"NATASHA DANIELA ZAMBRANO OLIVEROS","centroLucro":"NH","values":[0,0,0,0,0,-758.67,-758.67,-758.67,-758.67,-758.67,-758.67,-758.67]},{"key":"f_0102","label":"RENAN WILLIAN KONRATH MOURA","centroLucro":"NH","values":[0,0,0,0,0,-957.0,-957.0,-957.0,-957.0,-957.0,-957.0,-957.0]},{"key":"f_0103","label":"SABRINA MARTINS CORREA","centroLucro":"NH","values":[0,0,0,0,0,-324.67,-324.67,-324.67,-324.67,-324.67,-324.67,-324.67]},{"key":"f_0104","label":"SALARIOS","centroLucro":"NH","values":[0,0,0,0,0,-3149.33,-3149.33,-3149.33,-3149.33,-3149.33,-3149.33,-3149.33]},{"key":"f_0105","label":"SALRIOS","centroLucro":"NH","values":[0,0,0,0,0,-533.33,-533.33,-533.33,-533.33,-533.33,-533.33,-533.33]},{"key":"f_0106","label":"ALEXSANDRO AVALY SOUZA","centroLucro":"Barra","values":[0,0,0,0,0,-306.67,-306.67,-306.67,-306.67,-306.67,-306.67,-306.67]},{"key":"f_0107","label":"GABRIEL MACHADO NUNES","centroLucro":"Barra","values":[0,0,0,0,0,-333.33,-333.33,-333.33,-333.33,-333.33,-333.33,-333.33]},{"key":"f_0108","label":"LEANDRO CORREA DA SILVA","centroLucro":"Barra","values":[0,0,0,0,0,-266.67,-266.67,-266.67,-266.67,-266.67,-266.67,-266.67]},{"key":"f_0109","label":"LEONARDO DUARTE DE OLIVEIRA","centroLucro":"Barra","values":[0,0,0,0,0,-194.33,-194.33,-194.33,-194.33,-194.33,-194.33,-194.33]},{"key":"f_0110","label":"SALARIOS","centroLucro":"Barra","values":[0,0,0,0,0,-1453.33,-1453.33,-1453.33,-1453.33,-1453.33,-1453.33,-1453.33]},{"key":"f_0111","label":"SALRIOS","centroLucro":"Barra","values":[0,0,0,0,0,-853.17,-853.17,-853.17,-853.17,-853.17,-853.17,-853.17]},{"key":"f_0112","label":"ARTUR GUILHERME RIBEIRO EVANGELISTA","centroLucro":"Cais","values":[0,0,0,0,0,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33,-613.33]},{"key":"f_0113","label":"CIRE DIOP","centroLucro":"Cais","values":[0,0,0,0,0,-800.0,-800.0,-800.0,-800.0,-800.0,-800.0,-800.0]},{"key":"f_0114","label":"GABRIELA LEIVAS COUTO","centroLucro":"Cais","values":[0,0,0,0,0,-666.67,-666.67,-666.67,-666.67,-666.67,-666.67,-666.67]},{"key":"f_0115","label":"GUILHERME GONCALVES FLORIANO","centroLucro":"Cais","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]},{"key":"f_0116","label":"JOAO VICTOR RODRIGUES FURTADO","centroLucro":"Cais","values":[0,0,0,0,0,-456.0,-456.0,-456.0,-456.0,-456.0,-456.0,-456.0]},{"key":"f_0117","label":"LAURO RODRIGUES CARVALHO","centroLucro":"Cais","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]},{"key":"f_0118","label":"LUIZ HENRIQUE AVALY SOUZA","centroLucro":"Cais","values":[0,0,0,0,0,-587.33,-587.33,-587.33,-587.33,-587.33,-587.33,-587.33]},{"key":"f_0119","label":"MIRIAM PAZ LIMA","centroLucro":"Cais","values":[0,0,0,0,0,-821.33,-821.33,-821.33,-821.33,-821.33,-821.33,-821.33]},{"key":"f_0120","label":"PATRICIA TORRES CANDIDO","centroLucro":"Cais","values":[0,0,0,0,0,-720.0,-720.0,-720.0,-720.0,-720.0,-720.0,-720.0]},{"key":"f_0121","label":"PENDENTE","centroLucro":"Cais","values":[0,0,0,0,0,-306.67,-306.67,-306.67,-306.67,-306.67,-306.67,-306.67]},{"key":"f_0122","label":"SALARIOS","centroLucro":"Cais","values":[0,0,0,0,0,-6563.67,-6563.67,-6563.67,-6563.67,-6563.67,-6563.67,-6563.67]},{"key":"f_0123","label":"ANDERSON RODRIGO FACCIO","centroLucro":"ADM","values":[0,0,0,0,0,-1280.0,-1280.0,-1280.0,-1280.0,-1280.0,-1280.0,-1280.0]},{"key":"f_0124","label":"BIANCA BIACHI MARIAN","centroLucro":"ADM","values":[0,0,0,0,0,-826.67,-826.67,-826.67,-826.67,-826.67,-826.67,-826.67]},{"key":"f_0125","label":"DEBORA DA ROSA BRASIL","centroLucro":"ADM","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]},{"key":"f_0126","label":"DOUGLAS DE SOUZA","centroLucro":"ADM","values":[0,0,0,0,0,-1066.67,-1066.67,-1066.67,-1066.67,-1066.67,-1066.67,-1066.67]},{"key":"f_0127","label":"FELIPE EMANOEL DE OLIVEIRA FLORES","centroLucro":"ADM","values":[0,0,0,0,0,-800.0,-800.0,-800.0,-800.0,-800.0,-800.0,-800.0]},{"key":"f_0128","label":"GABRIELA LEIVAS COUTO","centroLucro":"ADM","values":[0,0,0,0,0,-426.67,-426.67,-426.67,-426.67,-426.67,-426.67,-426.67]},{"key":"f_0129","label":"JESLAY DA SILVA AGOSTINHO","centroLucro":"ADM","values":[0,0,0,0,0,-516.67,-516.67,-516.67,-516.67,-516.67,-516.67,-516.67]},{"key":"f_0130","label":"JOAO JUNIOR DA SILVA BERTO","centroLucro":"ADM","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]},{"key":"f_0131","label":"LUFT RAHMAN KHAZIZADAH","centroLucro":"ADM","values":[0,0,0,0,0,-1240.0,-1240.0,-1240.0,-1240.0,-1240.0,-1240.0,-1240.0]},{"key":"f_0132","label":"MARCELO DA MOTTA LEMES","centroLucro":"ADM","values":[0,0,0,0,0,-1086.33,-1086.33,-1086.33,-1086.33,-1086.33,-1086.33,-1086.33]},{"key":"f_0133","label":"MATHEUS PERUGINI PEREIRA","centroLucro":"ADM","values":[0,0,0,0,0,-1400.0,-1400.0,-1400.0,-1400.0,-1400.0,-1400.0,-1400.0]},{"key":"f_0134","label":"POLIANA DICKMANN DE LIMA LUNKES","centroLucro":"ADM","values":[0,0,0,0,0,-466.67,-466.67,-466.67,-466.67,-466.67,-466.67,-466.67]},{"key":"f_0135","label":"RYAN BARBOSA OLIVEIRA","centroLucro":"ADM","values":[0,0,0,0,0,-666.67,-666.67,-666.67,-666.67,-666.67,-666.67,-666.67]},{"key":"f_0136","label":"SALARIOS","centroLucro":"ADM","values":[0,0,0,0,0,-5346.18,-5346.18,-5346.18,-5346.18,-5346.18,-5346.18,-5346.18]},{"key":"f_0137","label":"SUELEN DE VARGAS MACHADO","centroLucro":"ADM","values":[0,0,0,0,0,-573.33,-573.33,-573.33,-573.33,-573.33,-573.33,-573.33]},{"key":"f_0138","label":"TATIANE GONCALVES DAS DORES","centroLucro":"ADM","values":[0,0,0,0,0,-1066.67,-1066.67,-1066.67,-1066.67,-1066.67,-1066.67,-1066.67]},{"key":"f_0139","label":"TEILOR ALISON DIAS ALVES","centroLucro":"ADM","values":[0,0,0,0,0,-826.67,-826.67,-826.67,-826.67,-826.67,-826.67,-826.67]}]},{"key":"cat_0143","label":"7.2.20 PRÓ-LABORE","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0141","label":"MARIO ENRICO VENTRE","centroLucro":"Dinarte","values":[0,0,0,0,0,-19366.67,-19366.67,-19366.67,-19366.67,-19366.67,-19366.67,-19366.67]},{"key":"f_0142","label":"MELINA VENTRE","centroLucro":"NH","values":[0,0,0,0,0,-21656.33,-21656.33,-21656.33,-21656.33,-21656.33,-21656.33,-21656.33]}]},{"key":"cat_0165","label":"7.2.22 RESCISÕES","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0144","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"Dinarte","values":[0,0,0,0,0,-633.15,-633.15,-633.15,-633.15,-633.15,-633.15,-633.15]},{"key":"f_0145","label":"HANNA FRANCIELY DA SILVA BERNARDES","centroLucro":"Dinarte","values":[0,0,0,0,0,-414.83,-414.83,-414.83,-414.83,-414.83,-414.83,-414.83]},{"key":"f_0146","label":"LANNI LOURENCO BRAGA DA SILVA","centroLucro":"Dinarte","values":[0,0,0,0,0,-3127.09,-3127.09,-3127.09,-3127.09,-3127.09,-3127.09,-3127.09]},{"key":"f_0147","label":"MINISTERIO DA FAZENDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-922.54,-922.54,-922.54,-922.54,-922.54,-922.54,-922.54]},{"key":"f_0148","label":"PEDRO HENRIQUE PEREIRA ANTUNES","centroLucro":"Dinarte","values":[0,0,0,0,0,-377.94,-377.94,-377.94,-377.94,-377.94,-377.94,-377.94]},{"key":"f_0149","label":"RAMIRO CHIAPPETTA FIGUEIREDO","centroLucro":"Dinarte","values":[0,0,0,0,0,-2664.8,-2664.8,-2664.8,-2664.8,-2664.8,-2664.8,-2664.8]},{"key":"f_0150","label":"SALARIOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-443.86,-443.86,-443.86,-443.86,-443.86,-443.86,-443.86]},{"key":"f_0151","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"NH","values":[0,0,0,0,0,-3241.12,-3241.12,-3241.12,-3241.12,-3241.12,-3241.12,-3241.12]},{"key":"f_0152","label":"MARIANA FLORES","centroLucro":"NH","values":[0,0,0,0,0,-752.19,-752.19,-752.19,-752.19,-752.19,-752.19,-752.19]},{"key":"f_0153","label":"MELINA VENTRE","centroLucro":"NH","values":[0,0,0,0,0,-1375.7,-1375.7,-1375.7,-1375.7,-1375.7,-1375.7,-1375.7]},{"key":"f_0154","label":"SALARIOS","centroLucro":"NH","values":[0,0,0,0,0,-2901.83,-2901.83,-2901.83,-2901.83,-2901.83,-2901.83,-2901.83]},{"key":"f_0155","label":"SHEILA ANTUNES REIS","centroLucro":"NH","values":[0,0,0,0,0,-1980.42,-1980.42,-1980.42,-1980.42,-1980.42,-1980.42,-1980.42]},{"key":"f_0156","label":"TOBIAS ALANO SCHAEFER","centroLucro":"NH","values":[0,0,0,0,0,-2193.38,-2193.38,-2193.38,-2193.38,-2193.38,-2193.38,-2193.38]},{"key":"f_0157","label":"ALEXSANDRO AVALY SOUZA","centroLucro":"Barra","values":[0,0,0,0,0,-1808.18,-1808.18,-1808.18,-1808.18,-1808.18,-1808.18,-1808.18]},{"key":"f_0158","label":"LEANDRO CORREA DA SILVA","centroLucro":"Barra","values":[0,0,0,0,0,-2524.46,-2524.46,-2524.46,-2524.46,-2524.46,-2524.46,-2524.46]},{"key":"f_0159","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"Cais","values":[0,0,0,0,0,-620.83,-620.83,-620.83,-620.83,-620.83,-620.83,-620.83]},{"key":"f_0160","label":"SAIONARA BENITES ALENCASTRO","centroLucro":"Cais","values":[0,0,0,0,0,-2005.8,-2005.8,-2005.8,-2005.8,-2005.8,-2005.8,-2005.8]},{"key":"f_0161","label":"SUELEN DE VARGAS MACHADO","centroLucro":"Cais","values":[0,0,0,0,0,-3159.54,-3159.54,-3159.54,-3159.54,-3159.54,-3159.54,-3159.54]},{"key":"f_0162","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"ADM","values":[0,0,0,0,0,-1313.1,-1313.1,-1313.1,-1313.1,-1313.1,-1313.1,-1313.1]},{"key":"f_0163","label":"PAOLA COSTA FERNANDES","centroLucro":"ADM","values":[0,0,0,0,0,-750.79,-750.79,-750.79,-750.79,-750.79,-750.79,-750.79]},{"key":"f_0164","label":"POLIANA DICKMANN DE LIMA LUNKES","centroLucro":"ADM","values":[0,0,0,0,0,-4703.08,-4703.08,-4703.08,-4703.08,-4703.08,-4703.08,-4703.08]}]},{"key":"cat_0171","label":"7.2.9 FGTS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0166","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"Dinarte","values":[0,0,0,0,0,-16473.21,-16473.21,-16473.21,-16473.21,-16473.21,-16473.21,-16473.21]},{"key":"f_0167","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"NH","values":[0,0,0,0,0,-8002.63,-8002.63,-8002.63,-8002.63,-8002.63,-8002.63,-8002.63]},{"key":"f_0168","label":"SALARIOS","centroLucro":"Cais","values":[0,0,0,0,0,-1612.34,-1612.34,-1612.34,-1612.34,-1612.34,-1612.34,-1612.34]},{"key":"f_0169","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"ADM","values":[0,0,0,0,0,-3331.21,-3331.21,-3331.21,-3331.21,-3331.21,-3331.21,-3331.21]},{"key":"f_0170","label":"MINISTERIO DA FAZENDA","centroLucro":"ADM","values":[0,0,0,0,0,-1386.89,-1386.89,-1386.89,-1386.89,-1386.89,-1386.89,-1386.89]}]},{"key":"cat_0175","label":"7.2.12 INSS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0172","label":"MINISTERIO DA FAZENDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-21214.38,-21214.38,-21214.38,-21214.38,-21214.38,-21214.38,-21214.38]},{"key":"f_0173","label":"MINISTERIO DA FAZENDA","centroLucro":"NH","values":[0,0,0,0,0,-6852.32,-6852.32,-6852.32,-6852.32,-6852.32,-6852.32,-6852.32]},{"key":"f_0174","label":"MINISTERIO DA FAZENDA","centroLucro":"ADM","values":[0,0,0,0,0,-702.35,-702.35,-702.35,-702.35,-702.35,-702.35,-702.35]}]},{"key":"cat_0183","label":"7.2.29 EXTRAS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0176","label":"BIANCA BIACHI MARIAN","centroLucro":"Dinarte","values":[0,0,0,0,0,-16.67,-16.67,-16.67,-16.67,-16.67,-16.67,-16.67]},{"key":"f_0177","label":"EXTRAS","centroLucro":"Dinarte","values":[0,0,0,0,0,-5638.67,-5638.67,-5638.67,-5638.67,-5638.67,-5638.67,-5638.67]},{"key":"f_0178","label":"TATIANE GONCALVES DAS DORES","centroLucro":"Dinarte","values":[0,0,0,0,0,-140.0,-140.0,-140.0,-140.0,-140.0,-140.0,-140.0]},{"key":"f_0179","label":"EXTRAS","centroLucro":"NH","values":[0,0,0,0,0,-8859.33,-8859.33,-8859.33,-8859.33,-8859.33,-8859.33,-8859.33]},{"key":"f_0180","label":"EXTRAS","centroLucro":"Barra","values":[0,0,0,0,0,-766.67,-766.67,-766.67,-766.67,-766.67,-766.67,-766.67]},{"key":"f_0181","label":"MATHEUS PERUGINI PEREIRA","centroLucro":"Barra","values":[0,0,0,0,0,-1300.0,-1300.0,-1300.0,-1300.0,-1300.0,-1300.0,-1300.0]},{"key":"f_0182","label":"EXTRAS","centroLucro":"Cais","values":[0,0,0,0,0,-9033.33,-9033.33,-9033.33,-9033.33,-9033.33,-9033.33,-9033.33]}]},{"key":"cat_0198","label":"7.2.16 VALE TRANSPORTE","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0184","label":"PABLO DA SILVA PEREIRA","centroLucro":"Dinarte","values":[0,0,0,0,0,-205.33,-205.33,-205.33,-205.33,-205.33,-205.33,-205.33]},{"key":"f_0185","label":"PAULO HENRIQUE DERMAO DOS SANTOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-293.33,-293.33,-293.33,-293.33,-293.33,-293.33,-293.33]},{"key":"f_0186","label":"PEDRO HENRIQUE PEREIRA ANTUNES","centroLucro":"Dinarte","values":[0,0,0,0,0,-53.0,-53.0,-53.0,-53.0,-53.0,-53.0,-53.0]},{"key":"f_0187","label":"VT SOLUCOES ADMINISTRACAO E SERVICOS LTD","centroLucro":"Dinarte","values":[0,0,0,0,0,-3783.68,-3783.68,-3783.68,-3783.68,-3783.68,-3783.68,-3783.68]},{"key":"f_0188","label":"ZOOP BRASIL","centroLucro":"Dinarte","values":[0,0,0,0,0,-1900.0,-1900.0,-1900.0,-1900.0,-1900.0,-1900.0,-1900.0]},{"key":"f_0189","label":"ZOOP BRASIL","centroLucro":"NH","values":[0,0,0,0,0,-3016.89,-3016.89,-3016.89,-3016.89,-3016.89,-3016.89,-3016.89]},{"key":"f_0190","label":"IFOOD BENEFICIOS E SERVICOS LTDA.","centroLucro":"Barra","values":[0,0,0,0,0,-1100.0,-1100.0,-1100.0,-1100.0,-1100.0,-1100.0,-1100.0]},{"key":"f_0191","label":"LEANDRO CORREA DA SILVA","centroLucro":"Barra","values":[0,0,0,0,0,-37.2,-37.2,-37.2,-37.2,-37.2,-37.2,-37.2]},{"key":"f_0192","label":"VT SOLUCOES ADMINISTRACAO E SERVICOS LTD","centroLucro":"Barra","values":[0,0,0,0,0,-569.37,-569.37,-569.37,-569.37,-569.37,-569.37,-569.37]},{"key":"f_0193","label":"LUIZ HENRIQUE AVALY SOUZA","centroLucro":"Cais","values":[0,0,0,0,0,-35.33,-35.33,-35.33,-35.33,-35.33,-35.33,-35.33]},{"key":"f_0194","label":"PATRICIA TORRES CANDIDO","centroLucro":"Cais","values":[0,0,0,0,0,-90.0,-90.0,-90.0,-90.0,-90.0,-90.0,-90.0]},{"key":"f_0195","label":"VT SOLUCOES ADMINISTRACAO E SERVICOS LTD","centroLucro":"Cais","values":[0,0,0,0,0,-4036.35,-4036.35,-4036.35,-4036.35,-4036.35,-4036.35,-4036.35]},{"key":"f_0196","label":"ZOOP BRASIL","centroLucro":"Cais","values":[0,0,0,0,0,-1466.67,-1466.67,-1466.67,-1466.67,-1466.67,-1466.67,-1466.67]},{"key":"f_0197","label":"IFOOD BENEFICIOS E SERVICOS LTDA.","centroLucro":"ADM","values":[0,0,0,0,0,-1500.0,-1500.0,-1500.0,-1500.0,-1500.0,-1500.0,-1500.0]}]},{"key":"cat_0208","label":"7.2.8 FÉRIAS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0199","label":"LORLA RENE","centroLucro":"Dinarte","values":[0,0,0,0,0,-519.67,-519.67,-519.67,-519.67,-519.67,-519.67,-519.67]},{"key":"f_0200","label":"SALARIOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-437.33,-437.33,-437.33,-437.33,-437.33,-437.33,-437.33]},{"key":"f_0201","label":"ESTER OLIVEIRA DE OLIVEIRA","centroLucro":"NH","values":[0,0,0,0,0,-640.33,-640.33,-640.33,-640.33,-640.33,-640.33,-640.33]},{"key":"f_0202","label":"JANAINA FABIANA CORREA","centroLucro":"NH","values":[0,0,0,0,0,-817.0,-817.0,-817.0,-817.0,-817.0,-817.0,-817.0]},{"key":"f_0203","label":"JESLAY DA SILVA AGOSTINHO","centroLucro":"NH","values":[0,0,0,0,0,-548.3,-548.3,-548.3,-548.3,-548.3,-548.3,-548.3]},{"key":"f_0204","label":"DAVENIR NARCISO MARQUES","centroLucro":"Barra","values":[0,0,0,0,0,-308.13,-308.13,-308.13,-308.13,-308.13,-308.13,-308.13]},{"key":"f_0205","label":"ARMINDO KOCH MUNARI","centroLucro":"Cais","values":[0,0,0,0,0,-160.67,-160.67,-160.67,-160.67,-160.67,-160.67,-160.67]},{"key":"f_0206","label":"SUELEN DE VARGAS MACHADO","centroLucro":"Cais","values":[0,0,0,0,0,-1492.67,-1492.67,-1492.67,-1492.67,-1492.67,-1492.67,-1492.67]},{"key":"f_0207","label":"POLIANA DICKMANN DE LIMA LUNKES","centroLucro":"ADM","values":[0,0,0,0,0,-1097.0,-1097.0,-1097.0,-1097.0,-1097.0,-1097.0,-1097.0]}]},{"key":"cat_0210","label":"7.2.19 PLANO DE SAÚDE - SÓCIOS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0209","label":"AMIL ASSISTENCIA ME","centroLucro":"NH","values":[0,0,0,0,0,-4450.3,-4450.3,-4450.3,-4450.3,-4450.3,-4450.3,-4450.3]}]},{"key":"cat_0213","label":"7.2.18 PLANO DE SAÚDE","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0211","label":"UNIMED PORTO ALEGRE COOPERATIVA MEDICA LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1987.39,-1987.39,-1987.39,-1987.39,-1987.39,-1987.39,-1987.39]},{"key":"f_0212","label":"UNIMED PORTO ALEGRE COOPERATIVA MEDICA LTDA","centroLucro":"NH","values":[0,0,0,0,0,-1024.96,-1024.96,-1024.96,-1024.96,-1024.96,-1024.96,-1024.96]}]},{"key":"cat_0221","label":"7.2.24 SINDICATO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0214","label":"ASSOCIACAO BRASILEIRA DE BARES","centroLucro":"Dinarte","values":[0,0,0,0,0,-157.0,-157.0,-157.0,-157.0,-157.0,-157.0,-157.0]},{"key":"f_0215","label":"SINDICATO HOTEIS RESTAURANTES","centroLucro":"Dinarte","values":[0,0,0,0,0,-815.11,-815.11,-815.11,-815.11,-815.11,-815.11,-815.11]},{"key":"f_0216","label":"ASSOCIACAO BRASILEIRA DE BARES","centroLucro":"NH","values":[0,0,0,0,0,-157.0,-157.0,-157.0,-157.0,-157.0,-157.0,-157.0]},{"key":"f_0217","label":"CAMARA DIRETORES LOGISTAS NH","centroLucro":"NH","values":[0,0,0,0,0,-46.1,-46.1,-46.1,-46.1,-46.1,-46.1,-46.1]},{"key":"f_0218","label":"SINDICATO HOTEIS RESTAURANTES","centroLucro":"NH","values":[0,0,0,0,0,-321.32,-321.32,-321.32,-321.32,-321.32,-321.32,-321.32]},{"key":"f_0219","label":"ASSOCIACAO BRASILEIRA DE BARES","centroLucro":"Cais","values":[0,0,0,0,0,-157.0,-157.0,-157.0,-157.0,-157.0,-157.0,-157.0]},{"key":"f_0220","label":"SINDICATO HOTEIS RESTAURANTES","centroLucro":"Cais","values":[0,0,0,0,0,-922.33,-922.33,-922.33,-922.33,-922.33,-922.33,-922.33]}]},{"key":"cat_0226","label":"7.2.16 NUTRICIONISTA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0222","label":"HSA ASSESSORIA SANITARIA LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-572.1,-572.1,-572.1,-572.1,-572.1,-572.1,-572.1]},{"key":"f_0223","label":"HSA ASSESSORIA SANITARIA LTDA","centroLucro":"NH","values":[0,0,0,0,0,-572.1,-572.1,-572.1,-572.1,-572.1,-572.1,-572.1]},{"key":"f_0224","label":"HSA ASSESSORIA SANITARIA LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-572.1,-572.1,-572.1,-572.1,-572.1,-572.1,-572.1]},{"key":"f_0225","label":"HSA ASSESSORIA SANITARIA LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-576.29,-576.29,-576.29,-576.29,-576.29,-576.29,-576.29]}]},{"key":"cat_0228","label":"7.2.28 SEGURO DE VIDA - SÓCIOS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0227","label":"PRUDENTIAL DO BRASIL SEGUROS S.A","centroLucro":"Dinarte","values":[0,0,0,0,0,-1592.42,-1592.42,-1592.42,-1592.42,-1592.42,-1592.42,-1592.42]}]},{"key":"cat_0232","label":"7.2.17 PENSÃO ALIMENTÍCIA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0229","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"NH","values":[0,0,0,0,0,-425.0,-425.0,-425.0,-425.0,-425.0,-425.0,-425.0]},{"key":"f_0230","label":"FRANCINE MÜLLER DOS SANTOS","centroLucro":"NH","values":[0,0,0,0,0,-183.39,-183.39,-183.39,-183.39,-183.39,-183.39,-183.39]},{"key":"f_0231","label":"THAYLER NUNES ALVES","centroLucro":"ADM","values":[0,0,0,0,0,-577.15,-577.15,-577.15,-577.15,-577.15,-577.15,-577.15]}]},{"key":"cat_0239","label":"7.2.15 MEDICINA DO TRABALHO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0233","label":"POLIMEDICA","centroLucro":"Dinarte","values":[0,0,0,0,0,-46.67,-46.67,-46.67,-46.67,-46.67,-46.67,-46.67]},{"key":"f_0234","label":"AS TRABALHADOR CLINICA DE MEDICINA E SEGURANCA DO TRABALHO","centroLucro":"NH","values":[0,0,0,0,0,-23.33,-23.33,-23.33,-23.33,-23.33,-23.33,-23.33]},{"key":"f_0235","label":"POLIMEDICA","centroLucro":"NH","values":[0,0,0,0,0,-23.33,-23.33,-23.33,-23.33,-23.33,-23.33,-23.33]},{"key":"f_0236","label":"POLIMEDICA","centroLucro":"Barra","values":[0,0,0,0,0,-11.67,-11.67,-11.67,-11.67,-11.67,-11.67,-11.67]},{"key":"f_0237","label":"POLIMEDICA","centroLucro":"Cais","values":[0,0,0,0,0,-35.0,-35.0,-35.0,-35.0,-35.0,-35.0,-35.0]},{"key":"f_0238","label":"POLIMEDICA","centroLucro":"ADM","values":[0,0,0,0,0,-11.67,-11.67,-11.67,-11.67,-11.67,-11.67,-11.67]}]}],
+  'desp-admin': [{"key":"cat_0247","label":"7.1.3. ALUGUEL E CONDOMÍNIO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0240","label":"LAGO ALMEIDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-214.21,-214.21,-214.21,-214.21,-214.21,-214.21,-214.21]},{"key":"f_0241","label":"MOINHOS ASSESSORIA E IMOVEIS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-25374.29,-25374.29,-25374.29,-25374.29,-25374.29,-25374.29,-25374.29]},{"key":"f_0242","label":"MULTIPLAN ARRECADADORA LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-26381.69,-26381.69,-26381.69,-26381.69,-26381.69,-26381.69,-26381.69]},{"key":"f_0243","label":"RMZ EMPREENDIMENTOS IMOBILIARIOS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-833.33,-833.33,-833.33,-833.33,-833.33,-833.33,-833.33]},{"key":"f_0244","label":"PAULO KLEBER STEIN GRANGEIRO","centroLucro":"NH","values":[0,0,0,0,0,-5840.12,-5840.12,-5840.12,-5840.12,-5840.12,-5840.12,-5840.12]},{"key":"f_0245","label":"EMBARCADERO EMPREENDIMENTOS S A","centroLucro":"Cais","values":[0,0,0,0,0,-41745.85,-41745.85,-41745.85,-41745.85,-41745.85,-41745.85,-41745.85]},{"key":"f_0246","label":"SANVICENTE BROTHER S ADMINISTR","centroLucro":"ADM","values":[0,0,0,0,0,-2727.22,-2727.22,-2727.22,-2727.22,-2727.22,-2727.22,-2727.22]}]},{"key":"cat_0251","label":"7.1.43 CARTÃO EMPRESARIAL","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0248","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"Dinarte","values":[0,0,0,0,0,-4726.02,-4726.02,-4726.02,-4726.02,-4726.02,-4726.02,-4726.02]},{"key":"f_0249","label":"SICREDI","centroLucro":"Dinarte","values":[0,0,0,0,0,-31965.89,-31965.89,-31965.89,-31965.89,-31965.89,-31965.89,-31965.89]},{"key":"f_0250","label":"SICREDI","centroLucro":"NH","values":[0,0,0,0,0,-3584.28,-3584.28,-3584.28,-3584.28,-3584.28,-3584.28,-3584.28]}]},{"key":"cat_0257","label":"7.1.16 ENERGIA ELÉTRICA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0252","label":"ASSOCIACAO RSL1","centroLucro":"Dinarte","values":[0,0,0,0,0,-5629.96,-5629.96,-5629.96,-5629.96,-5629.96,-5629.96,-5629.96]},{"key":"f_0253","label":"CEEE","centroLucro":"Dinarte","values":[0,0,0,0,0,-1775.58,-1775.58,-1775.58,-1775.58,-1775.58,-1775.58,-1775.58]},{"key":"f_0254","label":"COOPERATIVA COGECOM - GERACAO COMPARTILHADA","centroLucro":"NH","values":[0,0,0,0,0,-5869.05,-5869.05,-5869.05,-5869.05,-5869.05,-5869.05,-5869.05]},{"key":"f_0255","label":"ORIZON ENERGIA SOLAR","centroLucro":"NH","values":[0,0,0,0,0,-97.49,-97.49,-97.49,-97.49,-97.49,-97.49,-97.49]},{"key":"f_0256","label":"RGE SUL DIST","centroLucro":"NH","values":[0,0,0,0,0,-2284.96,-2284.96,-2284.96,-2284.96,-2284.96,-2284.96,-2284.96]}]},{"key":"cat_0259","label":"7.1.5. ASSESSORIA E CONSULTORIA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0258","label":"FOCUS DESENVOLVIMENTO GERENCIAL LTDA","centroLucro":"ADM","values":[0,0,0,0,0,-13409.17,-13409.17,-13409.17,-13409.17,-13409.17,-13409.17,-13409.17]}]},{"key":"cat_0303","label":"7.1.26 MANUTENÇÕES DO ESTABELECIMENTO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0260","label":"ACQUALIVE SUL LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-113.87,-113.87,-113.87,-113.87,-113.87,-113.87,-113.87]},{"key":"f_0261","label":"BEATRIZ AYETE GIL","centroLucro":"Dinarte","values":[0,0,0,0,0,-193.04,-193.04,-193.04,-193.04,-193.04,-193.04,-193.04]},{"key":"f_0262","label":"CLAUDIO BRUM","centroLucro":"Dinarte","values":[0,0,0,0,0,-230.0,-230.0,-230.0,-230.0,-230.0,-230.0,-230.0]},{"key":"f_0263","label":"CLEBER RENATO BAMPI","centroLucro":"Dinarte","values":[0,0,0,0,0,-283.33,-283.33,-283.33,-283.33,-283.33,-283.33,-283.33]},{"key":"f_0264","label":"DEBORA DE MOURA MEDEIROS","centroLucro":"Dinarte","values":[0,0,0,0,0,-626.67,-626.67,-626.67,-626.67,-626.67,-626.67,-626.67]},{"key":"f_0265","label":"LEANDRO VIEIRA BARBOSA","centroLucro":"Dinarte","values":[0,0,0,0,0,-123.33,-123.33,-123.33,-123.33,-123.33,-123.33,-123.33]},{"key":"f_0266","label":"MARLENE DE FATIMA PEDROZO","centroLucro":"Dinarte","values":[0,0,0,0,0,-403.33,-403.33,-403.33,-403.33,-403.33,-403.33,-403.33]},{"key":"f_0267","label":"OSMAR MURARI","centroLucro":"Dinarte","values":[0,0,0,0,0,-771.67,-771.67,-771.67,-771.67,-771.67,-771.67,-771.67]},{"key":"f_0268","label":"PONTO CERTO COM. DE PECAS E MAQS. P/ PADARIAS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-96.04,-96.04,-96.04,-96.04,-96.04,-96.04,-96.04]},{"key":"f_0269","label":"PORTO BALANCAS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-152.67,-152.67,-152.67,-152.67,-152.67,-152.67,-152.67]},{"key":"f_0270","label":"PORTO SOLDAS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-533.33,-533.33,-533.33,-533.33,-533.33,-533.33,-533.33]},{"key":"f_0271","label":"ROBERTH RAPHAEL FERNANDES DA FONSECA","centroLucro":"Dinarte","values":[0,0,0,0,0,-266.67,-266.67,-266.67,-266.67,-266.67,-266.67,-266.67]},{"key":"f_0272","label":"BEN HUR DAMINIS","centroLucro":"NH","values":[0,0,0,0,0,-143.33,-143.33,-143.33,-143.33,-143.33,-143.33,-143.33]},{"key":"f_0273","label":"DEBORA DE MOURA MEDEIROS","centroLucro":"NH","values":[0,0,0,0,0,-300.0,-300.0,-300.0,-300.0,-300.0,-300.0,-300.0]},{"key":"f_0274","label":"MARLENE DE FATIMA PEDROZO","centroLucro":"NH","values":[0,0,0,0,0,-606.67,-606.67,-606.67,-606.67,-606.67,-606.67,-606.67]},{"key":"f_0275","label":"55.555.267 DEBORA DE MOURA MEDEIROS","centroLucro":"Barra","values":[0,0,0,0,0,-100.0,-100.0,-100.0,-100.0,-100.0,-100.0,-100.0]},{"key":"f_0276","label":"ACQUALIVE SUL LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-113.87,-113.87,-113.87,-113.87,-113.87,-113.87,-113.87]},{"key":"f_0277","label":"BEATRIZ AYETE GIL","centroLucro":"Barra","values":[0,0,0,0,0,-23.53,-23.53,-23.53,-23.53,-23.53,-23.53,-23.53]},{"key":"f_0278","label":"COMESPE - COMERCIAL ELETRICA SAO PEDRO LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-27.53,-27.53,-27.53,-27.53,-27.53,-27.53,-27.53]},{"key":"f_0279","label":"DEBORA DE MOURA MEDEIROS","centroLucro":"Barra","values":[0,0,0,0,0,-200.0,-200.0,-200.0,-200.0,-200.0,-200.0,-200.0]},{"key":"f_0280","label":"MULTICOIFAS COMERCIO E SERVICOS","centroLucro":"Barra","values":[0,0,0,0,0,-1270.0,-1270.0,-1270.0,-1270.0,-1270.0,-1270.0,-1270.0]},{"key":"f_0281","label":"PONTO CERTO COM. DE PECAS E MAQS. P/ PADARIAS LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-35.2,-35.2,-35.2,-35.2,-35.2,-35.2,-35.2]},{"key":"f_0282","label":"PORTO SOLDAS LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-533.33,-533.33,-533.33,-533.33,-533.33,-533.33,-533.33]},{"key":"f_0283","label":"RLQ INSTALACAO","centroLucro":"Barra","values":[0,0,0,0,0,-445.0,-445.0,-445.0,-445.0,-445.0,-445.0,-445.0]},{"key":"f_0284","label":"56.260.073 JONATAN ELISEU SCHNEIDER","centroLucro":"Cais","values":[0,0,0,0,0,-241.67,-241.67,-241.67,-241.67,-241.67,-241.67,-241.67]},{"key":"f_0285","label":"BEATRIZ AYETE GIL","centroLucro":"Cais","values":[0,0,0,0,0,-445.02,-445.02,-445.02,-445.02,-445.02,-445.02,-445.02]},{"key":"f_0286","label":"CLAUDIO BRUM","centroLucro":"Cais","values":[0,0,0,0,0,-610.0,-610.0,-610.0,-610.0,-610.0,-610.0,-610.0]},{"key":"f_0287","label":"COMESPE - COMERCIAL ELETRICA SAO PEDRO LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-367.67,-367.67,-367.67,-367.67,-367.67,-367.67,-367.67]},{"key":"f_0288","label":"DANIELE SPAREMBERGER OLIVEIRA","centroLucro":"Cais","values":[0,0,0,0,0,-174.67,-174.67,-174.67,-174.67,-174.67,-174.67,-174.67]},{"key":"f_0289","label":"DEBORA DE MOURA MEDEIROS","centroLucro":"Cais","values":[0,0,0,0,0,-200.0,-200.0,-200.0,-200.0,-200.0,-200.0,-200.0]},{"key":"f_0290","label":"EDERSON ADELCINO DA SILVA","centroLucro":"Cais","values":[0,0,0,0,0,-66.67,-66.67,-66.67,-66.67,-66.67,-66.67,-66.67]},{"key":"f_0291","label":"EDUARDO DA SILVA SUAREZ","centroLucro":"Cais","values":[0,0,0,0,0,-500.0,-500.0,-500.0,-500.0,-500.0,-500.0,-500.0]},{"key":"f_0292","label":"JONATAS ISAIAS PORTELA GARCIA","centroLucro":"Cais","values":[0,0,0,0,0,-600.0,-600.0,-600.0,-600.0,-600.0,-600.0,-600.0]},{"key":"f_0293","label":"LUIS ROBERTO MARTINS DA SILVA JUNIOR","centroLucro":"Cais","values":[0,0,0,0,0,-283.33,-283.33,-283.33,-283.33,-283.33,-283.33,-283.33]},{"key":"f_0294","label":"MARLENE DE FATIMA PEDROZO","centroLucro":"Cais","values":[0,0,0,0,0,-500.0,-500.0,-500.0,-500.0,-500.0,-500.0,-500.0]},{"key":"f_0295","label":"OSMAR MURARI","centroLucro":"Cais","values":[0,0,0,0,0,-333.33,-333.33,-333.33,-333.33,-333.33,-333.33,-333.33]},{"key":"f_0296","label":"PONTO CERTO COM. DE PECAS E MAQS. P/ PADARIAS LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-66.79,-66.79,-66.79,-66.79,-66.79,-66.79,-66.79]},{"key":"f_0297","label":"PORTO CHAVES","centroLucro":"Cais","values":[0,0,0,0,0,-60.0,-60.0,-60.0,-60.0,-60.0,-60.0,-60.0]},{"key":"f_0298","label":"PORTO SOLDAS LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-50.0,-50.0,-50.0,-50.0,-50.0,-50.0,-50.0]},{"key":"f_0299","label":"RAFAEL FELDMAN DA COSTA","centroLucro":"Cais","values":[0,0,0,0,0,-153.33,-153.33,-153.33,-153.33,-153.33,-153.33,-153.33]},{"key":"f_0300","label":"SERGIO LUIS SANTOS HOLTZ","centroLucro":"Cais","values":[0,0,0,0,0,-448.7,-448.7,-448.7,-448.7,-448.7,-448.7,-448.7]},{"key":"f_0301","label":"SHERLON AVILA","centroLucro":"Cais","values":[0,0,0,0,0,-396.67,-396.67,-396.67,-396.67,-396.67,-396.67,-396.67]},{"key":"f_0302","label":"VERA LUCIA SILVA DA ROSA","centroLucro":"ADM","values":[0,0,0,0,0,-50.0,-50.0,-50.0,-50.0,-50.0,-50.0,-50.0]}]},{"key":"cat_0310","label":"7.1.4. ASSESSORIA CONTÁBIL","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0304","label":"EXATUS ASSESSORIA EMPRESARIAL","centroLucro":"Dinarte","values":[0,0,0,0,0,-6774.71,-6774.71,-6774.71,-6774.71,-6774.71,-6774.71,-6774.71]},{"key":"f_0305","label":"LMCA ASSESSORIA E CONSULTORIA EMPRESARIAL LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1407.75,-1407.75,-1407.75,-1407.75,-1407.75,-1407.75,-1407.75]},{"key":"f_0306","label":"M.A ASSESSORIA EMPRESARIAL LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-35.97,-35.97,-35.97,-35.97,-35.97,-35.97,-35.97]},{"key":"f_0307","label":"EXATUS ASSESSORIA EMPRESARIAL","centroLucro":"NH","values":[0,0,0,0,0,-2491.87,-2491.87,-2491.87,-2491.87,-2491.87,-2491.87,-2491.87]},{"key":"f_0308","label":"EXATUS ASSESSORIA EMPRESARIAL","centroLucro":"Barra","values":[0,0,0,0,0,-1454.68,-1454.68,-1454.68,-1454.68,-1454.68,-1454.68,-1454.68]},{"key":"f_0309","label":"EXATUS ASSESSORIA EMPRESARIAL","centroLucro":"ADM","values":[0,0,0,0,0,-643.36,-643.36,-643.36,-643.36,-643.36,-643.36,-643.36]}]},{"key":"cat_0313","label":"7.1.34 SERVIÇOS DE LIMPEZA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0311","label":"TUNI PORTARIA E SERVICOS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-5828.55,-5828.55,-5828.55,-5828.55,-5828.55,-5828.55,-5828.55]},{"key":"f_0312","label":"TUNI PORTARIA E SERVICOS LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-6763.74,-6763.74,-6763.74,-6763.74,-6763.74,-6763.74,-6763.74]}]},{"key":"cat_0326","label":"7.1.30 MATERIAL DE LIMPEZA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0314","label":"DZL DISTRIBUIDORA ZANATA","centroLucro":"Dinarte","values":[0,0,0,0,0,-2656.9,-2656.9,-2656.9,-2656.9,-2656.9,-2656.9,-2656.9]},{"key":"f_0315","label":"SMART CLEANING SOLUCOES EM HIGIENIZACAO LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1419.7,-1419.7,-1419.7,-1419.7,-1419.7,-1419.7,-1419.7]},{"key":"f_0316","label":"DZL DISTRIBUIDORA ZANATA","centroLucro":"NH","values":[0,0,0,0,0,-436.21,-436.21,-436.21,-436.21,-436.21,-436.21,-436.21]},{"key":"f_0317","label":"JM DISTRIBUIDORA DE EMBALAGENS LTDA","centroLucro":"NH","values":[0,0,0,0,0,-173.37,-173.37,-173.37,-173.37,-173.37,-173.37,-173.37]},{"key":"f_0318","label":"SMART CLEANING SOLUCOES EM HIGIENIZACAO LTDA","centroLucro":"NH","values":[0,0,0,0,0,-1193.47,-1193.47,-1193.47,-1193.47,-1193.47,-1193.47,-1193.47]},{"key":"f_0319","label":"D Z L DISTRIBUIDORA ZANATA LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-441.77,-441.77,-441.77,-441.77,-441.77,-441.77,-441.77]},{"key":"f_0320","label":"DZL DISTRIBUIDORA ZANATA","centroLucro":"Barra","values":[0,0,0,0,0,-648.92,-648.92,-648.92,-648.92,-648.92,-648.92,-648.92]},{"key":"f_0321","label":"SMART CLEANING SOLUCOES EM HIGIENIZACAO LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-688.98,-688.98,-688.98,-688.98,-688.98,-688.98,-688.98]},{"key":"f_0322","label":"DZL DISTRIBUIDORA ZANATA","centroLucro":"Cais","values":[0,0,0,0,0,-2773.85,-2773.85,-2773.85,-2773.85,-2773.85,-2773.85,-2773.85]},{"key":"f_0323","label":"ECOLAV COMERCIAL DE PRODUTOS DE HIGIENE E LIMPEZA LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-102.55,-102.55,-102.55,-102.55,-102.55,-102.55,-102.55]},{"key":"f_0324","label":"ROCHA E JACQUES COM. E MANUTENCAO DE EQUIPAMENTOS LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-266.0,-266.0,-266.0,-266.0,-266.0,-266.0,-266.0]},{"key":"f_0325","label":"SMART CLEANING SOLUCOES EM HIGIENIZACAO LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-1135.02,-1135.02,-1135.02,-1135.02,-1135.02,-1135.02,-1135.02]}]},{"key":"cat_0333","label":"7.1.14 DESPESAS LEGAIS E DE CARTÓRIO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0327","label":"DE NICOLA SOCIEDADE DE ADVOGADOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-1600.0,-1600.0,-1600.0,-1600.0,-1600.0,-1600.0,-1600.0]},{"key":"f_0328","label":"MINISTERIO DA FAZENDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-920.44,-920.44,-920.44,-920.44,-920.44,-920.44,-920.44]},{"key":"f_0329","label":"SENA BELLO E VIGANO ADVOCACIA","centroLucro":"Dinarte","values":[0,0,0,0,0,-5366.67,-5366.67,-5366.67,-5366.67,-5366.67,-5366.67,-5366.67]},{"key":"f_0330","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"NH","values":[0,0,0,0,0,-724.98,-724.98,-724.98,-724.98,-724.98,-724.98,-724.98]},{"key":"f_0331","label":"SEGUNDO TABELIONATO DE PROTESTOS DE TITU","centroLucro":"Cais","values":[0,0,0,0,0,-174.56,-174.56,-174.56,-174.56,-174.56,-174.56,-174.56]},{"key":"f_0332","label":"SENA BELLO E VIGANO ADVOCACIA","centroLucro":"ADM","values":[0,0,0,0,0,-2683.33,-2683.33,-2683.33,-2683.33,-2683.33,-2683.33,-2683.33]}]},{"key":"cat_0344","label":"7.1.12 DESPESAS COM IMPRESSÕES","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0334","label":"FERREIRA INDUSTRIA GRAFICA LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-7206.67,-7206.67,-7206.67,-7206.67,-7206.67,-7206.67,-7206.67]},{"key":"f_0335","label":"FRENTE E VERSO GRAFICA E ARTE LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-259.0,-259.0,-259.0,-259.0,-259.0,-259.0,-259.0]},{"key":"f_0336","label":"MAX COPIAS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-654.67,-654.67,-654.67,-654.67,-654.67,-654.67,-654.67]},{"key":"f_0337","label":"PLUG SERV GRAFICOS","centroLucro":"Dinarte","values":[0,0,0,0,0,-1168.0,-1168.0,-1168.0,-1168.0,-1168.0,-1168.0,-1168.0]},{"key":"f_0338","label":"MAX COPIAS LTDA","centroLucro":"NH","values":[0,0,0,0,0,-188.67,-188.67,-188.67,-188.67,-188.67,-188.67,-188.67]},{"key":"f_0339","label":"FRENTE E VERSO GRAFICA E ARTE LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-302.17,-302.17,-302.17,-302.17,-302.17,-302.17,-302.17]},{"key":"f_0340","label":"MAX COPIAS LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-100.5,-100.5,-100.5,-100.5,-100.5,-100.5,-100.5]},{"key":"f_0341","label":"FRENTE E VERSO GRAFICA E ARTE LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-172.67,-172.67,-172.67,-172.67,-172.67,-172.67,-172.67]},{"key":"f_0342","label":"MAX COPIAS LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-737.38,-737.38,-737.38,-737.38,-737.38,-737.38,-737.38]},{"key":"f_0343","label":"MAX COPIAS LTDA","centroLucro":"ADM","values":[0,0,0,0,0,-30.0,-30.0,-30.0,-30.0,-30.0,-30.0,-30.0]}]},{"key":"cat_0363","label":"7.1.37 SISTEMAS DE GESTÃO/SOFTWARES","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0345","label":"FIXEE TECNOLOGIA LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-396.0,-396.0,-396.0,-396.0,-396.0,-396.0,-396.0]},{"key":"f_0346","label":"KL COM E SERVICO CONT P A LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-415.34,-415.34,-415.34,-415.34,-415.34,-415.34,-415.34]},{"key":"f_0347","label":"KODEFY DESENVOLVIMENTO DE APPS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-143.02,-143.02,-143.02,-143.02,-143.02,-143.02,-143.02]},{"key":"f_0348","label":"LEADSFOOD TECNOLOGIA LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-628.33,-628.33,-628.33,-628.33,-628.33,-628.33,-628.33]},{"key":"f_0349","label":"SUFLEX TECNOLOGIA LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-438.33,-438.33,-438.33,-438.33,-438.33,-438.33,-438.33]},{"key":"f_0350","label":"TOTVS TECNOLOGIA EM SOFTWARE DE GESTAO LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-834.17,-834.17,-834.17,-834.17,-834.17,-834.17,-834.17]},{"key":"f_0351","label":"LEADSFOOD TECNOLOGIA LTDA","centroLucro":"NH","values":[0,0,0,0,0,-529.33,-529.33,-529.33,-529.33,-529.33,-529.33,-529.33]},{"key":"f_0352","label":"TOTVS TECNOLOGIA EM SOFTWARE DE GESTAO LTDA","centroLucro":"NH","values":[0,0,0,0,0,-600.53,-600.53,-600.53,-600.53,-600.53,-600.53,-600.53]},{"key":"f_0353","label":"BITBAR INFORMATICA","centroLucro":"Barra","values":[0,0,0,0,0,-312.0,-312.0,-312.0,-312.0,-312.0,-312.0,-312.0]},{"key":"f_0354","label":"LEADSFOOD TECNOLOGIA LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-612.33,-612.33,-612.33,-612.33,-612.33,-612.33,-612.33]},{"key":"f_0355","label":"TOTVS TECNOLOGIA EM SOFTWARE DE GESTAO LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-317.2,-317.2,-317.2,-317.2,-317.2,-317.2,-317.2]},{"key":"f_0356","label":"BITBAR INFORMATICA","centroLucro":"Cais","values":[0,0,0,0,0,-357.13,-357.13,-357.13,-357.13,-357.13,-357.13,-357.13]},{"key":"f_0357","label":"LEADSFOOD TECNOLOGIA LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-628.33,-628.33,-628.33,-628.33,-628.33,-628.33,-628.33]},{"key":"f_0358","label":"PENDENTE","centroLucro":"Cais","values":[0,0,0,0,0,-26.66,-26.66,-26.66,-26.66,-26.66,-26.66,-26.66]},{"key":"f_0359","label":"TOTVS TECNOLOGIA EM SOFTWARE DE GESTAO LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-575.8,-575.8,-575.8,-575.8,-575.8,-575.8,-575.8]},{"key":"f_0360","label":"CONVENIA A INTERNET SA","centroLucro":"ADM","values":[0,0,0,0,0,-1210.67,-1210.67,-1210.67,-1210.67,-1210.67,-1210.67,-1210.67]},{"key":"f_0361","label":"DEMERGE BRASIL PRESTADORA DE SERVICOS DE ATIVOS VIRTUAIS E PAGAMENTOS LTDA","centroLucro":"ADM","values":[0,0,0,0,0,-167.97,-167.97,-167.97,-167.97,-167.97,-167.97,-167.97]},{"key":"f_0362","label":"TOTVS TECNOLOGIA EM SOFTWARE DE GESTAO LTDA","centroLucro":"ADM","values":[0,0,0,0,0,-243.94,-243.94,-243.94,-243.94,-243.94,-243.94,-243.94]}]},{"key":"cat_0368","label":"7.1.21 GÁS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0364","label":"CIA DE GAS DO EST RG SUL","centroLucro":"Dinarte","values":[0,0,0,0,0,-3823.38,-3823.38,-3823.38,-3823.38,-3823.38,-3823.38,-3823.38]},{"key":"f_0365","label":"J R COMERCIO DE GAS LTDA","centroLucro":"NH","values":[0,0,0,0,0,-2413.33,-2413.33,-2413.33,-2413.33,-2413.33,-2413.33,-2413.33]},{"key":"f_0366","label":"COMPANHIA ULTRAGAZ S A","centroLucro":"Cais","values":[0,0,0,0,0,-1344.79,-1344.79,-1344.79,-1344.79,-1344.79,-1344.79,-1344.79]},{"key":"f_0367","label":"MARRONE GAS E AGUA LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-145.0,-145.0,-145.0,-145.0,-145.0,-145.0,-145.0]}]},{"key":"cat_0378","label":"7.1.27 MÁQUINAS E EQUIPAMENTOS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0369","label":"ADUANA MAQUINAS DE CAFE","centroLucro":"Dinarte","values":[0,0,0,0,0,-210.0,-210.0,-210.0,-210.0,-210.0,-210.0,-210.0]},{"key":"f_0370","label":"ANDERSON FERREIRA ESCOLANTE","centroLucro":"Dinarte","values":[0,0,0,0,0,-400.0,-400.0,-400.0,-400.0,-400.0,-400.0,-400.0]},{"key":"f_0371","label":"GETECH","centroLucro":"Dinarte","values":[0,0,0,0,0,-1340.0,-1340.0,-1340.0,-1340.0,-1340.0,-1340.0,-1340.0]},{"key":"f_0372","label":"ASM EQUIPAMENTOS E SOLUCOES EM COZINHA INDUSTRIAL","centroLucro":"NH","values":[0,0,0,0,0,-995.52,-995.52,-995.52,-995.52,-995.52,-995.52,-995.52]},{"key":"f_0373","label":"DIETRICH COMERCIO DE BEBIDAS LTDA","centroLucro":"NH","values":[0,0,0,0,0,-228.0,-228.0,-228.0,-228.0,-228.0,-228.0,-228.0]},{"key":"f_0374","label":"ANDERSON FERREIRA ESCOLANTE","centroLucro":"Barra","values":[0,0,0,0,0,-600.0,-600.0,-600.0,-600.0,-600.0,-600.0,-600.0]},{"key":"f_0375","label":"EDUARDO SPINELLI GOMES VACHI 99517884087","centroLucro":"Cais","values":[0,0,0,0,0,-900.0,-900.0,-900.0,-900.0,-900.0,-900.0,-900.0]},{"key":"f_0376","label":"EMPORIO COMERCIO DE EQUIPAMENTOS E UTENSILIOS PARA COZINHA LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-226.67,-226.67,-226.67,-226.67,-226.67,-226.67,-226.67]},{"key":"f_0377","label":"GETECH","centroLucro":"Cais","values":[0,0,0,0,0,-1800.0,-1800.0,-1800.0,-1800.0,-1800.0,-1800.0,-1800.0]}]},{"key":"cat_0382","label":"7.1.6. ASSESSORIA JURÍDICA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0379","label":"DAL-MOR ASSESSORIA TECNICA EM EMPRESAS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]},{"key":"f_0380","label":"DAL-MOR ASSESSORIA TECNICA EM EMPRESAS LTDA","centroLucro":"ADM","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]},{"key":"f_0381","label":"MICHEL ZAVAGNA GRALHA ADVOGADO","centroLucro":"ADM","values":[0,0,0,0,0,-4379.67,-4379.67,-4379.67,-4379.67,-4379.67,-4379.67,-4379.67]}]},{"key":"cat_0386","label":"7.1.7. ASSOCIAÇÕES E MENSALIDADES","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0383","label":"COOPERATIVA DE MOTOQUEIROS","centroLucro":"Dinarte","values":[0,0,0,0,0,-2049.07,-2049.07,-2049.07,-2049.07,-2049.07,-2049.07,-2049.07]},{"key":"f_0384","label":"HBS COMERCIO DE INFORMATICA LT","centroLucro":"ADM","values":[0,0,0,0,0,-1413.42,-1413.42,-1413.42,-1413.42,-1413.42,-1413.42,-1413.42]},{"key":"f_0385","label":"PERFORMANCE RECRUTAMENTO","centroLucro":"ADM","values":[0,0,0,0,0,-2600.0,-2600.0,-2600.0,-2600.0,-2600.0,-2600.0,-2600.0]}]},{"key":"cat_0390","label":"7.1.1. ÁGUA E ESGOTO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0387","label":"DMAE-G","centroLucro":"Dinarte","values":[0,0,0,0,0,-2745.1,-2745.1,-2745.1,-2745.1,-2745.1,-2745.1,-2745.1]},{"key":"f_0388","label":"LAGO ALMEIDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-709.47,-709.47,-709.47,-709.47,-709.47,-709.47,-709.47]},{"key":"f_0389","label":"COMUSA-SERV.AGUA.ESG","centroLucro":"NH","values":[0,0,0,0,0,-733.55,-733.55,-733.55,-733.55,-733.55,-733.55,-733.55]}]},{"key":"cat_0395","label":"7.1.40 UTENSÍLIOS DE COZINHA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0391","label":"COMERCIAL PORCELANAS E TALHERES KNETIG LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1108.78,-1108.78,-1108.78,-1108.78,-1108.78,-1108.78,-1108.78]},{"key":"f_0392","label":"COMERCIAL PORCELANAS E TALHERES KNETIG LTDA","centroLucro":"NH","values":[0,0,0,0,0,-349.0,-349.0,-349.0,-349.0,-349.0,-349.0,-349.0]},{"key":"f_0393","label":"COMERCIAL PORCELANAS E TALHERES KNETIG LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-1753.93,-1753.93,-1753.93,-1753.93,-1753.93,-1753.93,-1753.93]},{"key":"f_0394","label":"TRAMONTINA","centroLucro":"Cais","values":[0,0,0,0,0,-197.0,-197.0,-197.0,-197.0,-197.0,-197.0,-197.0]}]},{"key":"cat_0398","label":"7.1.37 TAXA ADMINISTRATIVA E IPTU","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0396","label":"PMPOA-G","centroLucro":"Dinarte","values":[0,0,0,0,0,-590.17,-590.17,-590.17,-590.17,-590.17,-590.17,-590.17]},{"key":"f_0397","label":"EMBARCADERO EMPREENDIMENTOS S A","centroLucro":"Cais","values":[0,0,0,0,0,-2666.67,-2666.67,-2666.67,-2666.67,-2666.67,-2666.67,-2666.67]}]},{"key":"cat_0406","label":"7.1.39 UNIFORMES E EPI","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0399","label":"BL CONTE C BASEGIO LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-170.0,-170.0,-170.0,-170.0,-170.0,-170.0,-170.0]},{"key":"f_0400","label":"BM UNIFORMES LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-89.67,-89.67,-89.67,-89.67,-89.67,-89.67,-89.67]},{"key":"f_0401","label":"BL CONTE C BASEGIO LTDA","centroLucro":"NH","values":[0,0,0,0,0,-291.33,-291.33,-291.33,-291.33,-291.33,-291.33,-291.33]},{"key":"f_0402","label":"LIDIANI NUNES DEMETRIO DE OLIVEIRA","centroLucro":"NH","values":[0,0,0,0,0,-557.23,-557.23,-557.23,-557.23,-557.23,-557.23,-557.23]},{"key":"f_0403","label":"BL CONTE C BASEGIO LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-533.67,-533.67,-533.67,-533.67,-533.67,-533.67,-533.67]},{"key":"f_0404","label":"BM UNIFORMES LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-645.33,-645.33,-645.33,-645.33,-645.33,-645.33,-645.33]},{"key":"f_0405","label":"LIDIANI NUNES DEMETRIO DE OLIVEIRA","centroLucro":"ADM","values":[0,0,0,0,0,-598.33,-598.33,-598.33,-598.33,-598.33,-598.33,-598.33]}]},{"key":"cat_0411","label":"7.1.35 SERVIÇOS DE SEGURANÇA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0407","label":"CENTRAL DE ALARMES","centroLucro":"Dinarte","values":[0,0,0,0,0,-470.75,-470.75,-470.75,-470.75,-470.75,-470.75,-470.75]},{"key":"f_0408","label":"CENTRAL DE ALARMES","centroLucro":"NH","values":[0,0,0,0,0,-476.75,-476.75,-476.75,-476.75,-476.75,-476.75,-476.75]},{"key":"f_0409","label":"CENTRAL DE ALARMES","centroLucro":"Barra","values":[0,0,0,0,0,-638.96,-638.96,-638.96,-638.96,-638.96,-638.96,-638.96]},{"key":"f_0410","label":"CENTRAL DE ALARMES","centroLucro":"Cais","values":[0,0,0,0,0,-493.82,-493.82,-493.82,-493.82,-493.82,-493.82,-493.82]}]},{"key":"cat_0419","label":"7.1.38 TELEFONE E INTERNET","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0412","label":"MAILA NETWORKS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-299.0,-299.0,-299.0,-299.0,-299.0,-299.0,-299.0]},{"key":"f_0413","label":"VIVO - TELEFONICA BRAS","centroLucro":"Dinarte","values":[0,0,0,0,0,-913.49,-913.49,-913.49,-913.49,-913.49,-913.49,-913.49]},{"key":"f_0414","label":"VIVO - TELEFONICA BRAS","centroLucro":"NH","values":[0,0,0,0,0,-159.76,-159.76,-159.76,-159.76,-159.76,-159.76,-159.76]},{"key":"f_0415","label":"CLARO","centroLucro":"Barra","values":[0,0,0,0,0,-38.3,-38.3,-38.3,-38.3,-38.3,-38.3,-38.3]},{"key":"f_0416","label":"CLARO S.A","centroLucro":"Barra","values":[0,0,0,0,0,-76.55,-76.55,-76.55,-76.55,-76.55,-76.55,-76.55]},{"key":"f_0417","label":"CLARO S.A","centroLucro":"Cais","values":[0,0,0,0,0,-144.57,-144.57,-144.57,-144.57,-144.57,-144.57,-144.57]},{"key":"f_0418","label":"MAILA NETWORKS LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-299.0,-299.0,-299.0,-299.0,-299.0,-299.0,-299.0]}]},{"key":"cat_0424","label":"7.1.13 DESPESAS DE RECRUTAMENTO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0420","label":"BENDITA RH CONSULTORIA","centroLucro":"Dinarte","values":[0,0,0,0,0,-397.44,-397.44,-397.44,-397.44,-397.44,-397.44,-397.44]},{"key":"f_0421","label":"COLLOCA SERVICOS DE RECRUTAMENTO E SELECAO LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-429.23,-429.23,-429.23,-429.23,-429.23,-429.23,-429.23]},{"key":"f_0422","label":"COLLOCA SERVICOS DE RECRUTAMENTO E SELECAO LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-429.23,-429.23,-429.23,-429.23,-429.23,-429.23,-429.23]},{"key":"f_0423","label":"COLLOCA SERVICOS DE RECRUTAMENTO E SELECAO LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-429.23,-429.23,-429.23,-429.23,-429.23,-429.23,-429.23]}]},{"key":"cat_0429","label":"7.1.11 DETETIZAÇÃO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0425","label":"TRULY NOLEN DO SUL SERVICOS DE IMUNIZACAO LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-305.35,-305.35,-305.35,-305.35,-305.35,-305.35,-305.35]},{"key":"f_0426","label":"TRULY NOLEN DO SUL SERVICOS DE IMUNIZACAO LTDA","centroLucro":"NH","values":[0,0,0,0,0,-374.34,-374.34,-374.34,-374.34,-374.34,-374.34,-374.34]},{"key":"f_0427","label":"TRULY NOLEN DO SUL SERVICOS DE IMUNIZACAO LTDA","centroLucro":"Barra","values":[0,0,0,0,0,-281.17,-281.17,-281.17,-281.17,-281.17,-281.17,-281.17]},{"key":"f_0428","label":"TRULY NOLEN DO SUL SERVICOS DE IMUNIZACAO LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-273.07,-273.07,-273.07,-273.07,-273.07,-273.07,-273.07]}]},{"key":"cat_0431","label":"7.1.8. COLETA DE LIXO E RECICLAGEM","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0430","label":"RECOLHE E RECICLA","centroLucro":"Dinarte","values":[0,0,0,0,0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0,-1000.0]}]},{"key":"cat_0437","label":"7.1.23 LICENÇAS E ALVARÁS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0432","label":"ANDREOLI MARCAS E PATENTES SERVICOS JURIDICOS LT","centroLucro":"Dinarte","values":[0,0,0,0,0,-270.17,-270.17,-270.17,-270.17,-270.17,-270.17,-270.17]},{"key":"f_0433","label":"FESP CBMRS","centroLucro":"Cais","values":[0,0,0,0,0,-47.21,-47.21,-47.21,-47.21,-47.21,-47.21,-47.21]},{"key":"f_0434","label":"ID CERTIFICACAO LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-153.0,-153.0,-153.0,-153.0,-153.0,-153.0,-153.0]},{"key":"f_0435","label":"MAXIMA ENGENHARIA LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-113.33,-113.33,-113.33,-113.33,-113.33,-113.33,-113.33]},{"key":"f_0436","label":"WE CERTIFICADOS DIGITAIS","centroLucro":"ADM","values":[0,0,0,0,0,-83.3,-83.3,-83.3,-83.3,-83.3,-83.3,-83.3]}]},{"key":"cat_0441","label":"7.1.44 DESPESAS COM VIAGEM","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0438","label":"AIRBNB PLATAFORMA DIGITAL LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-429.4,-429.4,-429.4,-429.4,-429.4,-429.4,-429.4]},{"key":"f_0439","label":"34026458000131 EUMAIS TURISMO","centroLucro":"NH","values":[0,0,0,0,0,-52.29,-52.29,-52.29,-52.29,-52.29,-52.29,-52.29]},{"key":"f_0440","label":"EAT NH ITAU","centroLucro":"NH","values":[0,0,0,0,0,-166.67,-166.67,-166.67,-166.67,-166.67,-166.67,-166.67]}]},{"key":"cat_0444","label":"6.1.4. DECORAÇÃO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0442","label":"KURT GLIMM IND. E COMERCIO DE VELAS LTDA","centroLucro":"Dinarte","values":[0,0,0,0,0,-185.0,-185.0,-185.0,-185.0,-185.0,-185.0,-185.0]},{"key":"f_0443","label":"KURT GLIMM IND. E COMERCIO DE VELAS LTDA","centroLucro":"Cais","values":[0,0,0,0,0,-282.5,-282.5,-282.5,-282.5,-282.5,-282.5,-282.5]}]},{"key":"cat_0453","label":"7.1.20 FRETE/CORREIOS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0445","label":"WAGNER SANTANNA DA SILVA","centroLucro":"Dinarte","values":[0,0,0,0,0,-180.0,-180.0,-180.0,-180.0,-180.0,-180.0,-180.0]},{"key":"f_0446","label":"ADRIANO ALBERTO ROHR","centroLucro":"NH","values":[0,0,0,0,0,-50.0,-50.0,-50.0,-50.0,-50.0,-50.0,-50.0]},{"key":"f_0447","label":"GRAZIANO LUCAS DA SILVA","centroLucro":"NH","values":[0,0,0,0,0,-33.33,-33.33,-33.33,-33.33,-33.33,-33.33,-33.33]},{"key":"f_0448","label":"MATHEUS PERUGINI PEREIRA","centroLucro":"Barra","values":[0,0,0,0,0,-14.96,-14.96,-14.96,-14.96,-14.96,-14.96,-14.96]},{"key":"f_0449","label":"JOAO JUNIOR DA SILVA BERTO","centroLucro":"ADM","values":[0,0,0,0,0,-19.35,-19.35,-19.35,-19.35,-19.35,-19.35,-19.35]},{"key":"f_0450","label":"NORHANA FERRARI","centroLucro":"ADM","values":[0,0,0,0,0,-61.67,-61.67,-61.67,-61.67,-61.67,-61.67,-61.67]},{"key":"f_0451","label":"RYAN BARBOSA OLIVEIRA","centroLucro":"ADM","values":[0,0,0,0,0,-10.93,-10.93,-10.93,-10.93,-10.93,-10.93,-10.93]},{"key":"f_0452","label":"WAGNER SANTANNA DA SILVA","centroLucro":"ADM","values":[0,0,0,0,0,-80.0,-80.0,-80.0,-80.0,-80.0,-80.0,-80.0]}]},{"key":"cat_0458","label":"7.1.17 EQUIPAMENTOS DE INFORMÁTICA","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0454","label":"HBS COMERCIO DE INFORMATICA LT","centroLucro":"Dinarte","values":[0,0,0,0,0,-203.0,-203.0,-203.0,-203.0,-203.0,-203.0,-203.0]},{"key":"f_0455","label":"HBS COMERCIO DE INFORMATICA LT","centroLucro":"NH","values":[0,0,0,0,0,-40.83,-40.83,-40.83,-40.83,-40.83,-40.83,-40.83]},{"key":"f_0456","label":"HBS COMERCIO DE INFORMATICA LT","centroLucro":"Cais","values":[0,0,0,0,0,-114.17,-114.17,-114.17,-114.17,-114.17,-114.17,-114.17]},{"key":"f_0457","label":"HBS COMERCIO DE INFORMATICA LT","centroLucro":"ADM","values":[0,0,0,0,0,-30.73,-30.73,-30.73,-30.73,-30.73,-30.73,-30.73]}]},{"key":"cat_0462","label":"7.1.24 MANUTENÇÃO DE VEÍCULOS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0459","label":"DEBORA DE MOURA MEDEIROS","centroLucro":"Cais","values":[0,0,0,0,0,-100.0,-100.0,-100.0,-100.0,-100.0,-100.0,-100.0]},{"key":"f_0460","label":"RYAN BARBOSA OLIVEIRA","centroLucro":"ADM","values":[0,0,0,0,0,-103.33,-103.33,-103.33,-103.33,-103.33,-103.33,-103.33]},{"key":"f_0461","label":"UNIDAS LOCADORA S.A","centroLucro":"ADM","values":[0,0,0,0,0,-160.07,-160.07,-160.07,-160.07,-160.07,-160.07,-160.07]}]},{"key":"cat_0464","label":"7.1.15 ECAD","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0463","label":"ECAD","centroLucro":"Barra","values":[0,0,0,0,0,-125.2,-125.2,-125.2,-125.2,-125.2,-125.2,-125.2]}]},{"key":"cat_0466","label":"7.1.18 ESTACIONAMENTO E PEDÁGIO","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0465","label":"PEDAGIO","centroLucro":"Dinarte","values":[0,0,0,0,0,-21.2,-21.2,-21.2,-21.2,-21.2,-21.2,-21.2]}]}],
+  'desp-marketing': [],
+  'imposto-lucro': [],
+  'desp-societarias': [
+    { key:'emprestimos', label:'Empréstimos', values:[0,0,0,0,0,-42418.76,-42418.76,-42418.76,-42418.76,-42418.76,-42418.76,-42418.76],
+      fornecedores: [
+        { key:'f_empr_01', label:'C41433129-6',  centroLucro:'ADM', values:[0,0,0,0,0,-9617.05,-9617.05,-9617.05,-9617.05,-9617.05,-9617.05,-9617.05] },
+        { key:'f_empr_02', label:'C21434900-0',  centroLucro:'ADM', values:[0,0,0,0,0,-654.67,-654.67,-654.67,-654.67,-654.67,-654.67,-654.67] },
+        { key:'f_empr_03', label:'C21435187-0',  centroLucro:'ADM', values:[0,0,0,0,0,-4352.66,-4352.66,-4352.66,-4352.66,-4352.66,-4352.66,-4352.66] },
+        { key:'f_empr_04', label:'820240000093', centroLucro:'ADM', values:[0,0,0,0,0,-9045.43,-9045.43,-9045.43,-9045.43,-9045.43,-9045.43,-9045.43] },
+        { key:'f_empr_05', label:'C41431941-5',  centroLucro:'ADM', values:[0,0,0,0,0,-1116.78,-1116.78,-1116.78,-1116.78,-1116.78,-1116.78,-1116.78] },
+        { key:'f_empr_06', label:'C41432057-0',  centroLucro:'ADM', values:[0,0,0,0,0,-2466.90,-2466.90,-2466.90,-2466.90,-2466.90,-2466.90,-2466.90] },
+        { key:'f_empr_07', label:'910797',        centroLucro:'ADM', values:[0,0,0,0,0,-15165.27,-15165.27,-15165.27,-15165.27,-15165.27,-15165.27,-15165.27] },
+      ]
+    },
+    { key:'parcelamento_imp', label:'Parcelamento de Impostos', values:[0,0,0,0,0,-54893.65,-54893.65,-54893.65,-54893.65,-54893.65,-54893.65,-54893.65],
+      fornecedores: [
+        { key:'f_parc_01', label:'DAS PGFN-SISPAR 005039139',      centroLucro:'ADM', values:[0,0,0,0,0,-2104.78,-2104.78,-2104.78,-2104.78,-2104.78,-2104.78,-2104.78] },
+        { key:'f_parc_02', label:'DAS PARCSN nº 1',                centroLucro:'ADM', values:[0,0,0,0,0,-7943.97,-7943.97,-7943.97,-7943.97,-7943.97,-7943.97,-7943.97] },
+        { key:'f_parc_03', label:'DAS PARCSN nº 1',                centroLucro:'ADM', values:[0,0,0,0,0,-7943.97,-7943.97,-7943.97,-7943.97,-7943.97,-7943.97,-7943.97] },
+        { key:'f_parc_04', label:'DAS PGFN-SISPAR 010481675',      centroLucro:'ADM', values:[0,0,0,0,0,-1000.75,-1000.75,-1000.75,-1000.75,-1000.75,-1000.75,-1000.75] },
+        { key:'f_parc_05', label:'DARF Receita 1124',              centroLucro:'ADM', values:[0,0,0,0,0,-1444.41,-1444.41,-1444.41,-1444.41,-1444.41,-1444.41,-1444.41] },
+        { key:'f_parc_06', label:'DAS Parcelamento RELPSN 9131',   centroLucro:'ADM', values:[0,0,0,0,0,-16382.84,-16382.84,-16382.84,-16382.84,-16382.84,-16382.84,-16382.84] },
+        { key:'f_parc_07', label:'DAS PGFN-SISPAR 006466167',      centroLucro:'ADM', values:[0,0,0,0,0,-1371.40,-1371.40,-1371.40,-1371.40,-1371.40,-1371.40,-1371.40] },
+        { key:'f_parc_08', label:'DAS PARCSN nº 1',                centroLucro:'ADM', values:[0,0,0,0,0,-1850.05,-1850.05,-1850.05,-1850.05,-1850.05,-1850.05,-1850.05] },
+        { key:'f_parc_09', label:'DAS PGFN-SISPAR 013512320',      centroLucro:'ADM', values:[0,0,0,0,0,-4851.65,-4851.65,-4851.65,-4851.65,-4851.65,-4851.65,-4851.65] },
+        { key:'f_parc_10', label:'DAS PGFN-SISPAR 013512320',      centroLucro:'ADM', values:[0,0,0,0,0,-4851.65,-4851.65,-4851.65,-4851.65,-4851.65,-4851.65,-4851.65] },
+        { key:'f_parc_11', label:'DAS PARCSN nº 1',                centroLucro:'ADM', values:[0,0,0,0,0,-2574.09,-2574.09,-2574.09,-2574.09,-2574.09,-2574.09,-2574.09] },
+        { key:'f_parc_12', label:'DAS PARCSN nº 1',                centroLucro:'ADM', values:[0,0,0,0,0,-2574.09,-2574.09,-2574.09,-2574.09,-2574.09,-2574.09,-2574.09] },
+      ]
+    },
+  ],
+  'desp-financeiras': [{"key":"cat_0511","label":"7.4.1 IOF","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0501","label":"BANRISUL","centroLucro":"Dinarte","values":[0,0,0,0,0,-19.94,-19.94,-19.94,-19.94,-19.94,-19.94,-19.94]},{"key":"f_0502","label":"ITAU UNIBANCO S.A","centroLucro":"Dinarte","values":[0,0,0,0,0,-1289.31,-1289.31,-1289.31,-1289.31,-1289.31,-1289.31,-1289.31]},{"key":"f_0503","label":"SICREDI","centroLucro":"Dinarte","values":[0,0,0,0,0,-1290.02,-1290.02,-1290.02,-1290.02,-1290.02,-1290.02,-1290.02]},{"key":"f_0504","label":"BANRISUL","centroLucro":"NH","values":[0,0,0,0,0,-0.08,-0.08,-0.08,-0.08,-0.08,-0.08,-0.08]},{"key":"f_0505","label":"CAIXA ECONÔMICA FEDERAL","centroLucro":"NH","values":[0,0,0,0,0,-13.69,-13.69,-13.69,-13.69,-13.69,-13.69,-13.69]},{"key":"f_0506","label":"ITAU UNIBANCO S.A","centroLucro":"NH","values":[0,0,0,0,0,-81.94,-81.94,-81.94,-81.94,-81.94,-81.94,-81.94]},{"key":"f_0507","label":"SICREDI","centroLucro":"NH","values":[0,0,0,0,0,-13.62,-13.62,-13.62,-13.62,-13.62,-13.62,-13.62]},{"key":"f_0508","label":"ITAU UNIBANCO S.A","centroLucro":"Cais","values":[0,0,0,0,0,-142.23,-142.23,-142.23,-142.23,-142.23,-142.23,-142.23]},{"key":"f_0509","label":"SICREDI","centroLucro":"Cais","values":[0,0,0,0,0,-29.62,-29.62,-29.62,-29.62,-29.62,-29.62,-29.62]},{"key":"f_0510","label":"ITAU UNIBANCO S.A","centroLucro":"ADM","values":[0,0,0,0,0,-225.1,-225.1,-225.1,-225.1,-225.1,-225.1,-225.1]}]},{"key":"cat_0524","label":"7.4.3 TARIFAS BANCÁRIAS","values":[0,0,0,0,0,0,0,0,0,0,0,0],"fornecedores":[{"key":"f_0512","label":"BANRISUL","centroLucro":"Dinarte","values":[0,0,0,0,0,-120.48,-120.48,-120.48,-120.48,-120.48,-120.48,-120.48]},{"key":"f_0513","label":"ITAU UNIBANCO S.A","centroLucro":"Dinarte","values":[0,0,0,0,0,-28.18,-28.18,-28.18,-28.18,-28.18,-28.18,-28.18]},{"key":"f_0514","label":"SICREDI","centroLucro":"Dinarte","values":[0,0,0,0,0,-61.25,-61.25,-61.25,-61.25,-61.25,-61.25,-61.25]},{"key":"f_0515","label":"BANRISUL","centroLucro":"NH","values":[0,0,0,0,0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0]},{"key":"f_0516","label":"ITAU UNIBANCO S.A","centroLucro":"NH","values":[0,0,0,0,0,-43.11,-43.11,-43.11,-43.11,-43.11,-43.11,-43.11]},{"key":"f_0517","label":"SICREDI","centroLucro":"NH","values":[0,0,0,0,0,-90.0,-90.0,-90.0,-90.0,-90.0,-90.0,-90.0]},{"key":"f_0518","label":"ITAU UNIBANCO S.A","centroLucro":"Barra","values":[0,0,0,0,0,-9.52,-9.52,-9.52,-9.52,-9.52,-9.52,-9.52]},{"key":"f_0519","label":"LIQ MAQUININHA","centroLucro":"Barra","values":[0,0,0,0,0,-7.04,-7.04,-7.04,-7.04,-7.04,-7.04,-7.04]},{"key":"f_0520","label":"BANRISUL","centroLucro":"Cais","values":[0,0,0,0,0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0,-95.0]},{"key":"f_0521","label":"ITAU UNIBANCO S.A","centroLucro":"Cais","values":[0,0,0,0,0,-38.17,-38.17,-38.17,-38.17,-38.17,-38.17,-38.17]},{"key":"f_0522","label":"SICREDI","centroLucro":"Cais","values":[0,0,0,0,0,-90.0,-90.0,-90.0,-90.0,-90.0,-90.0,-90.0]},{"key":"f_0523","label":"ITAU UNIBANCO S.A","centroLucro":"ADM","values":[0,0,0,0,0,-190.33,-190.33,-190.33,-190.33,-190.33,-190.33,-190.33]}]}],
+  'investimentos': [],
+};
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════════════════════════════
+let state = {};
+let viewMode = 'sintetico'; // 'sintetico' | 'analitico'
+let expandedRows = new Set(); // Set<'sk:rowKey'>
+
+// Abas que só aceitam saídas (valores sempre negativos)
+const OUTPUT_ONLY_SHEETS = new Set(['desp-marketing', 'imposto-lucro', 'desp-societarias']);
+
+// Contas individuais que só aceitam saídas, independente da aba
+const OUTPUT_ONLY_KEYS = new Set(['pro_labore', 'cartao_corp']);
+
+// Retorna true se a célula deve ser forçada como saída (negativo)
+function isOutputOnly(sk, key) {
+  return OUTPUT_ONLY_SHEETS.has(sk) || OUTPUT_ONLY_KEYS.has(key);
+}
+
+function buildDefaultState() {
+  const s = {};
+  Object.keys(DEFAULT_ROWS).forEach(sk => {
+    s[sk] = DEFAULT_ROWS[sk].map(r => ({
+      key: r.key,
+      label: r.label,
+      values: [...r.values],
+      fornecedores: (r.fornecedores || []).map(f => ({ ...f, values: [...f.values] }))
+    }));
+  });
+  return s;
+}
+
+// Migra dados antigos: garante que todas as linhas tenham fornecedores: []
+// Também injeta linhas novas do DEFAULT_ROWS que ainda não existam no estado salvo
+function migrateState(s) {
+  Object.keys(s).forEach(sk => {
+    if (!s[sk]) return;
+    s[sk].forEach(row => { if (!row.fornecedores) row.fornecedores = []; });
+  });
+  // Garante que linhas adicionadas ao DEFAULT_ROWS estejam presentes no estado carregado
+  Object.keys(DEFAULT_ROWS).forEach(sk => {
+    if (!s[sk]) return;
+    DEFAULT_ROWS[sk].forEach(defRow => {
+      const exists = s[sk].some(r => r.key === defRow.key);
+      if (!exists) {
+        s[sk].push({
+          key: defRow.key,
+          label: defRow.label,
+          values: [...defRow.values],
+          fornecedores: (defRow.fornecedores || []).map(f => ({ ...f, values: [...f.values] }))
+        });
+      }
+    });
+  });
+  return s;
+}
+
+// Garante que abas/contas de saída tenham apenas valores negativos (ou zero)
+function sanitizeState(s) {
+  Object.keys(s).forEach(sk => {
+    if (!s[sk]) return;
+    s[sk].forEach(row => {
+      if (isOutputOnly(sk, row.key)) {
+        row.values = row.values.map(v => (v > 0 ? -v : v));
+      }
+    });
+  });
+  return s;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CAMADA DE DADOS — Google Sheets (via Apps Script)
+// ═══════════════════════════════════════════════════════════════════════════
+
+function saveLocal()   { return true;  }   // no-op (mantido para compatibilidade)
+function loadLocal()   { return null;  }   // no-op
+function backupLocal() { /* no-op — cada ação persiste imediatamente no Sheets */ }
+
+// Retorna valores efetivos: soma dos fornecedores (se houver) ou valores manuais
+function getRowValues(row) {
+  if (row.fornecedores && row.fornecedores.length > 0) {
+    const s = Array(12).fill(0);
+    row.fornecedores.forEach(f => f.values.forEach((v, m) => s[m] += v));
+    return s;
+  }
+  return row.values;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FORMATAÇÃO
+// ═══════════════════════════════════════════════════════════════════════════
+function fmt(v) {
+  if (!v || v === 0) return '<span class="dash">—</span>';
+  const s = Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return v < 0
+    ? `<span style="color:#e88">(${s})</span>`
+    : `<span style="color:#2F8F6E">${s}</span>`;
+}
+function fmtInput(v) { return v !== 0 ? v.toFixed(2).replace('.', ',') : ''; }
+function parseInput(s) { return parseFloat(s.replace(/\./g, '').replace(',', '.').replace(/[^0-9.\-]/g, '')) || 0; }
+function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function genKey() { return 'row_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6); }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SELEÇÃO DE CÉLULAS (BATCH)
+// ═══════════════════════════════════════════════════════════════════════════
+let selection = [];
+
+function toggleCell(el, sheet, key, month, fkey = null) {
+  const idx = selection.findIndex(s => s.el === el);
+  if (idx === -1) { selection.push({ el, sheet, key, month, fkey }); el.classList.add('selected'); }
+  else { selection.splice(idx, 1); el.classList.remove('selected'); }
+  updateBadge();
+}
+function clearSelection() {
+  selection.forEach(s => s.el.classList.remove('selected'));
+  selection = [];
+  updateBadge();
+}
+function updateBadge() {
+  const b = document.getElementById('sel-badge');
+  const c = document.getElementById('sel-count');
+  if (selection.length > 0) {
+    b.classList.add('visible');
+    c.textContent = selection.length;
+    if (selection.length === 1) setTimeout(() => document.getElementById('sel-value').focus(), 50);
+  } else {
+    b.classList.remove('visible');
+    document.getElementById('sel-value').value = '';
+  }
+}
+async function applyBatch() {
+  if (!selection.length) return;
+  const rawVal = parseInput(document.getElementById('sel-value').value);
+  const affectedParents = new Set(); // 'sk|rowKey|month' — category cells that need visual update
+
+  selection.forEach(s => {
+    const val = isOutputOnly(s.sheet, s.key) && rawVal > 0 ? -rawVal : rawVal;
+    const row = (state[s.sheet] || []).find(r => r.key === s.key);
+    if (row) {
+      if (s.fkey) {
+        // Fornecedor cell — update the fornecedor's value
+        const forn = (row.fornecedores || []).find(f => f.key === s.fkey);
+        if (forn) {
+          forn.values[s.month] = val;
+          affectedParents.add(`${s.sheet}|${s.key}|${s.month}`);
+        }
+      } else {
+        // Category cell — update directly
+        row.values[s.month] = val;
+      }
+    }
+    s.el.value = fmtInput(val);
+    s.el.className = 'cell-input selected' + (val !== 0 ? (val < 0 ? ' negative has-value' : ' has-value') : '');
+  });
+
+  // Refresh parent category summary cells in-place (no full re-render)
+  affectedParents.forEach(id => {
+    const [sk, rowKey, mStr] = id.split('|');
+    const m = parseInt(mStr);
+    const row = (state[sk] || []).find(r => r.key === rowKey);
+    if (!row) return;
+    const effVals = getRowValues(row);
+    const catCell = document.getElementById(`cat-cell-${sk}-${rowKey}-${m}`);
+    if (catCell) catCell.innerHTML = fmt(effVals[m]) + '<span class="cat-auto">auto</span>';
+  });
+
+  [...new Set(selection.map(s => s.sheet))].forEach(sk => renderTotals(sk));
+  renderProjecao();
+
+  // Persiste lote no Google Sheets
+  const batchUpdates = selection.map(s => {
+    const val = isOutputOnly(s.sheet, s.key) && rawVal > 0 ? -rawVal : rawVal;
+    return { sheetKey: s.sheet, catKey: s.key, fkey: s.fkey || '', monthIdx: s.month, value: val };
+  });
+  dbRun('batchUpdateCells', {updatesJSON: JSON.stringify(batchUpdates)});
+
+  const v = rawVal.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+  showToast(`✓ ${v} aplicado em ${selection.length} célula${selection.length > 1 ? 's' : ''}`);
+  document.getElementById('sel-value').select();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') clearSelection(); });
+
+// ═══════════════════════════════════════════════════════════════════════════
+// RENDER DE SHEETS
+// ═══════════════════════════════════════════════════════════════════════════
+function renderSheet(sk) {
+  const meta = SHEET_META[sk];
+  const panel = document.getElementById(`tab-${sk}`);
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="section-header">
+      <div class="section-left">
+        <span class="eyebrow">${meta.eyebrow}</span>
+        <div class="section-title">${meta.label}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+          <span class="section-badge">${meta.badge || ''}</span>
+          <div class="view-toggle">
+            <button class="view-btn ${viewMode==='sintetico'?'active':''}" data-mode="sintetico" onclick="setViewMode('sintetico')">Sintético</button>
+            <button class="view-btn ${viewMode==='analitico'?'active':''}" data-mode="analitico" onclick="setViewMode('analitico')">Analítico</button>
+          </div>
+        </div>
+        <span class="batch-hint">Ctrl+clique para selecionar múltiplas células e preencher em lote</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>${meta.colLabel}</th>
+          ${MONTHS.map(m => `<th>${m}</th>`).join('')}
+          <th class="th-actions">Ações</th>
+        </tr></thead>
+        <tbody id="tbody-${sk}"></tbody>
+        <tfoot id="tfoot-${sk}"></tfoot>
+      </table>
+      <button class="add-row-btn" onclick="addRow('${sk}')">
+        <span>＋</span> Adicionar categoria
+      </button>
+    </div>`;
+
+  const tbody = document.getElementById(`tbody-${sk}`);
+  (state[sk] || []).forEach(row => {
+    const hasForn = row.fornecedores && row.fornecedores.length > 0;
+    const expanded = isRowExpanded(sk, row.key);
+    const tr = document.createElement('tr');
+    tr.id = `tr-${sk}-${row.key}`;
+    if (hasForn) tr.classList.add('has-forn');
+    tr.innerHTML = buildRowHTML(sk, row, false);
+    tbody.appendChild(tr);
+
+    if (expanded) {
+      (row.fornecedores || []).forEach(forn => {
+        const ftr = document.createElement('tr');
+        ftr.id = `tr-forn-${sk}-${row.key}-${forn.key}`;
+        ftr.className = 'forn-row';
+        ftr.innerHTML = buildFornecedorRowHTML(sk, row.key, forn);
+        tbody.appendChild(ftr);
+      });
+      const addtr = document.createElement('tr');
+      addtr.className = 'forn-row';
+      addtr.innerHTML = `<td colspan="${MONTHS.length + 2}" style="padding:0"><button class="add-forn-btn" onclick="addFornecedor('${sk}','${row.key}')"><span style="font-size:13px;line-height:1">＋</span> Adicionar fornecedor</button></td>`;
+      tbody.appendChild(addtr);
+    }
+  });
+  renderTotals(sk);
+}
+
+function appendRowEl(sk, row) {
+  const tbody = document.getElementById(`tbody-${sk}`);
+  if (!tbody) return;
+  const tr = document.createElement('tr');
+  tr.id = `tr-${sk}-${row.key}`;
+  tr.innerHTML = buildRowHTML(sk, row, false);
+  tbody.appendChild(tr);
+}
+
+function buildRowHTML(sk, row, editing) {
+  const hasForn = row.fornecedores && row.fornecedores.length > 0;
+  const expanded = isRowExpanded(sk, row.key);
+  const effVals = getRowValues(row);
+
+  const expandBtn = `<button class="expand-btn ${hasForn ? 'has-forn' : 'no-forn'}"
+    title="${hasForn ? (expanded ? 'Recolher fornecedores' : 'Expandir fornecedores') : 'Adicionar fornecedor'}"
+    onclick="${hasForn ? `toggleRowExpand('${sk}','${row.key}')` : `addFornecedor('${sk}','${row.key}')`}"
+  >${hasForn ? (expanded ? '▼' : '►') : '+'}</button>`;
+
+  const fornCount = hasForn ? `<span class="forn-count">${row.fornecedores.length} forn.</span>` : '';
+  const autoNote = hasForn ? `<span class="cat-auto">auto</span>` : '';
+
+  const labelCell = editing
+    ? `<div class="label-cell">${expandBtn}<input class="label-input" id="lbl-${sk}-${row.key}" value="${escHtml(row.label)}" onkeydown="if(event.key==='Enter')confirmEdit('${sk}','${row.key}')" /></div>`
+    : `<div class="label-cell">${expandBtn}<span class="label-text">${escHtml(row.label)}</span>${fornCount}</div>`;
+
+  const valueCells = effVals.map((v, m) => {
+    if (hasForn) {
+      return `<td id="cat-cell-${sk}-${row.key}-${m}" style="opacity:.7">${fmt(v)}${autoNote}</td>`;
+    }
+    const cls = v !== 0 ? (v < 0 ? 'negative has-value' : 'has-value') : '';
+    return `<td><input type="text" class="cell-input ${cls}"
+      value="${fmtInput(v)}" placeholder="—"
+      data-sheet="${sk}" data-key="${row.key}" data-month="${m}"
+      onclick="handleCellClick(event,this)"
+      onchange="onCellChange(this)" onfocus="this.select()" /></td>`;
+  }).join('');
+
+  const actionCell = editing
+    ? `<td class="td-actions"><button class="row-btn confirm" onclick="confirmEdit('${sk}','${row.key}')">✓</button><button class="row-btn cancel" onclick="cancelEdit('${sk}','${row.key}')">✕</button></td>`
+    : `<td class="td-actions"><button class="row-btn edit" onclick="startEdit('${sk}','${row.key}')">✎</button><button class="row-btn delete" onclick="deleteRow('${sk}','${row.key}')">🗑</button></td>`;
+
+  return `<td>${labelCell}</td>${valueCells}${actionCell}`;
+}
+
+function buildFornecedorRowHTML(sk, rowKey, forn) {
+  const cl = forn.centroLucro || 'ADM';
+  const opts = CENTROS_LUCRO.map(c => `<option value="${c}"${c===cl?' selected':''}>${c}</option>`).join('');
+  const labelCell = `<div class="label-cell" style="padding-left:26px;gap:6px">
+    <input class="forn-label-input" id="flbl-${sk}-${rowKey}-${forn.key}"
+      value="${escHtml(forn.label)}"
+      onchange="onFornecedorLabelChange('${sk}','${rowKey}','${forn.key}',this.value)"
+      onblur="onFornecedorLabelChange('${sk}','${rowKey}','${forn.key}',this.value)"
+      onkeydown="if(event.key==='Enter')this.blur()" />
+    <select class="cl-select cl-${cl}" onchange="onFornecedorCLChange('${sk}','${rowKey}','${forn.key}',this.value)">${opts}</select>
+  </div>`;
+  const valueCells = forn.values.map((v, m) => {
+    const cls = v !== 0 ? (v < 0 ? 'negative has-value' : 'has-value') : '';
+    return `<td><input type="text" class="cell-input ${cls}"
+      value="${fmtInput(v)}" placeholder="—"
+      data-sheet="${sk}" data-key="${rowKey}" data-fkey="${forn.key}" data-month="${m}"
+      onclick="handleCellClick(event,this)"
+      onchange="onFornecedorCellChange(this)" onfocus="this.select()" /></td>`;
+  }).join('');
+  return `<td>${labelCell}</td>${valueCells}<td class="td-actions"><button class="row-btn delete" onclick="deleteFornecedor('${sk}','${rowKey}','${forn.key}')">🗑</button></td>`;
+}
+
+function handleCellClick(e, el) {
+  const sk    = el.dataset.sheet;
+  const key   = el.dataset.key;                    // category key (or parent key for fornecedor)
+  const month = parseInt(el.dataset.month);
+  const fkey  = el.dataset.fkey || null;           // present only for fornecedor cells
+  if (selection.length === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey) return;
+  e.preventDefault();
+  toggleCell(el, sk, key, month, fkey);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// AÇÕES DE LINHA
+// ═══════════════════════════════════════════════════════════════════════════
+async function addRow(sk) {
+  const key = genKey();
+  const row = { key, label: 'Nova categoria', values: Array(12).fill(0), fornecedores: [] };
+  state[sk].push(row);
+  renderSheet(sk);
+  startEdit(sk, key);
+  dbRun('addCategoryRow', {sheetKey: sk, catKey: key, catLabel: 'Nova categoria'});
+}
+
+function startEdit(sk, key) {
+  const tr = document.getElementById(`tr-${sk}-${key}`);
+  const row = state[sk].find(r => r.key === key);
+  if (!tr || !row) return;
+  tr.innerHTML = buildRowHTML(sk, row, true);
+  const inp = document.getElementById(`lbl-${sk}-${key}`);
+  if (inp) { inp.focus(); inp.select(); }
+}
+
+async function confirmEdit(sk, key) {
+  const inp = document.getElementById(`lbl-${sk}-${key}`);
+  const label = (inp ? inp.value.trim() : '') || 'Sem nome';
+  const row = state[sk].find(r => r.key === key);
+  if (row) row.label = label;
+  renderSheet(sk);
+  dbRun('updateCategoryLabel', {sheetKey: sk, catKey: key, newLabel: label});
+  showToast('✓ Nome atualizado');
+}
+
+function cancelEdit(sk, key) {
+  renderSheet(sk);
+}
+
+async function deleteRow(sk, key) {
+  const row = state[sk].find(r => r.key === key);
+  if (!row) return;
+  if (!confirm(`Excluir "${row.label}"? Os valores serão perdidos.`)) return;
+  state[sk] = state[sk].filter(r => r.key !== key);
+  expandedRows.delete(`${sk}:${key}`);
+  selection = selection.filter(s => !(s.sheet === sk && s.key === key));
+  updateBadge();
+  renderSheet(sk);
+  renderProjecao();
+  dbRun('deleteCategoryRow', {sheetKey: sk, catKey: key});
+  showToast('🗑 Categoria excluída');
+}
+
+async function onCellChange(input) {
+  if (input.classList.contains('selected')) return;
+  const sk = input.dataset.sheet, key = input.dataset.key, m = parseInt(input.dataset.month);
+  let val = parseInput(input.value);
+  // Forçar negativo nas contas de saída
+  if (isOutputOnly(sk, key) && val > 0) val = -val;
+  const row = (state[sk] || []).find(r => r.key === key);
+  if (row) row.values[m] = val;
+  input.value = fmtInput(val);
+  input.className = 'cell-input' + (val !== 0 ? (val < 0 ? ' negative has-value' : ' has-value') : '');
+  renderTotals(sk);
+  renderProjecao();
+  dbRun('updateCell', {sheetKey: sk, catKey: key, fkey: '', monthIdx: m, value: val});
+}
+
+function renderTotals(sk) {
+  const tf = document.getElementById(`tfoot-${sk}`);
+  if (!tf) return;
+  const t = Array(12).fill(0);
+  (state[sk] || []).forEach(r => getRowValues(r).forEach((v, m) => t[m] += v));
+  tf.innerHTML = `<tr class="total-row"><td>TOTAL</td>${t.map(v => `<td class="total-value ${v >= 0 ? 'pos' : 'neg'}">${fmt(v)}</td>`).join('')}<td></td></tr>`;
+}
+
+function getSheetTotals(sk) {
+  const t = Array(12).fill(0);
+  (state[sk] || []).forEach(r => getRowValues(r).forEach((v, m) => t[m] += v));
+  return t;
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════
+// VIEW MODE — Sintético / Analítico
+// ═══════════════════════════════════════════════════════════════════════════
+function setViewMode(mode) {
+  viewMode = mode;
+  if (mode === 'sintetico') expandedRows.clear();
+  // Re-render all visible sheet panels
+  document.querySelectorAll('.tab-panel.active').forEach(panel => {
+    const sk = panel.id.replace('tab-', '');
+    if (SHEET_META[sk]) renderSheet(sk);
+  });
+}
+
+function toggleRowExpand(sk, key) {
+  const id = `${sk}:${key}`;
+  if (expandedRows.has(id)) expandedRows.delete(id);
+  else expandedRows.add(id);
+  renderSheet(sk);
+}
+
+function isRowExpanded(sk, key) {
+  return viewMode === 'analitico' || expandedRows.has(`${sk}:${key}`);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FORNECEDORES — CRUD
+// ═══════════════════════════════════════════════════════════════════════════
+async function addFornecedor(sk, rowKey) {
+  const row = (state[sk] || []).find(r => r.key === rowKey);
+  if (!row) return;
+  if (!row.fornecedores) row.fornecedores = [];
+  const fkey = 'forn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+  row.fornecedores.push({ key: fkey, label: 'Novo Fornecedor', centroLucro: 'ADM', values: Array(12).fill(0) });
+  expandedRows.add(`${sk}:${rowKey}`);
+  renderSheet(sk);
+  renderProjecao();
+  dbRun('addFornecedor', {sheetKey: sk, catKey: rowKey, catLabel: row.label, fkey: fkey, fLabel: 'Novo Fornecedor', centroLucro: 'ADM', valuesJSON: JSON.stringify(Array(12).fill(0))});
+  setTimeout(() => {
+    const inp = document.getElementById(`flbl-${sk}-${rowKey}-${fkey}`);
+    if (inp) { inp.focus(); inp.select(); }
+  }, 30);
+}
+
+async function deleteFornecedor(sk, rowKey, fkey) {
+  const row = (state[sk] || []).find(r => r.key === rowKey);
+  if (!row || !row.fornecedores) return;
+  const forn = row.fornecedores.find(f => f.key === fkey);
+  if (!forn) return;
+  if (!confirm(`Excluir fornecedor "${forn.label}"?`)) return;
+  row.fornecedores = row.fornecedores.filter(f => f.key !== fkey);
+  renderSheet(sk);
+  renderProjecao();
+  dbRun('deleteFornecedor', {sheetKey: sk, catKey: rowKey, fkey: fkey});
+  showToast('🗑 Fornecedor excluído');
+}
+
+function onFornecedorLabelChange(sk, rowKey, fkey, value) {
+  const row = (state[sk] || []).find(r => r.key === rowKey);
+  if (!row) return;
+  const forn = (row.fornecedores || []).find(f => f.key === fkey);
+  if (!forn) return;
+  forn.label = value.trim() || 'Sem nome';
+  dbRun('updateFornecedorLabel', {sheetKey: sk, catKey: rowKey, fkey: fkey, newLabel: forn.label, centroLucro: forn.centroLucro});
+}
+
+function onFornecedorCLChange(sk, rowKey, fkey, value) {
+  const row = (state[sk] || []).find(r => r.key === rowKey);
+  if (!row) return;
+  const forn = (row.fornecedores || []).find(f => f.key === fkey);
+  if (!forn) return;
+  forn.centroLucro = value;
+  // Update select CSS class in-place (no full re-render)
+  const sel = document.querySelector(`#tr-forn-${sk}-${rowKey}-${fkey} .cl-select`);
+  if (sel) { CENTROS_LUCRO.forEach(c => sel.classList.remove(`cl-${c}`)); sel.classList.add(`cl-${value}`); }
+  dbRun('updateFornecedorCentroLucro', {sheetKey: sk, catKey: rowKey, fkey: fkey, centroLucro: value});
+}
+
+async function onFornecedorCellChange(input) {
+  if (input.classList.contains('selected')) return; // being handled by applyBatch
+  const sk    = input.dataset.sheet;
+  const rowKey = input.dataset.key;   // now uses data-key (same as category cells)
+  const fkey  = input.dataset.fkey;
+  const m     = parseInt(input.dataset.month);
+  let val = parseInput(input.value);
+  if (isOutputOnly(sk, rowKey) && val > 0) val = -val;
+  const row = (state[sk] || []).find(r => r.key === rowKey);
+  if (!row || !row.fornecedores) return;
+  const forn = row.fornecedores.find(f => f.key === fkey);
+  if (!forn) return;
+  forn.values[m] = val;
+  input.value = fmtInput(val);
+  input.className = 'cell-input' + (val !== 0 ? (val < 0 ? ' negative has-value' : ' has-value') : '');
+  // Update parent category cell in-place (no full re-render)
+  const effVals = getRowValues(row);
+  const catCell = document.getElementById(`cat-cell-${sk}-${rowKey}-${m}`);
+  if (catCell) catCell.innerHTML = fmt(effVals[m]) + '<span class="cat-auto">auto</span>';
+  renderTotals(sk);
+  renderProjecao();
+  dbRun('updateCell', {sheetKey: sk, catKey: rowKey, fkey: fkey, monthIdx: m, value: val});
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// PROJEÇÃO
+// ═══════════════════════════════════════════════════════════════════════════
+function renderProjecao() {
+  const recT = getSheetTotals('recebimentos');
+  const GR = [{ label: 'Receitas de Serviços', totals: recT }];
+  const GP = [
+    { label: 'Deduções',                  totals: getSheetTotals('deducoes') },
+    { label: 'Impostos sobre Receita',     totals: getSheetTotals('impostos') },
+    { label: 'Custo da Mercadoria Vendida', totals: getSheetTotals('custo-servico') },
+    { label: 'Despesas de Pessoas',       totals: getSheetTotals('desp-pessoas') },
+    { label: 'Despesas Administrativas',  totals: getSheetTotals('desp-admin') },
+    { label: 'Despesas com Marketing',    totals: getSheetTotals('desp-marketing') },
+    { label: 'Impostos após o Lucro',     totals: getSheetTotals('imposto-lucro') },
+    { label: 'Dívidas e Financiamentos',  totals: getSheetTotals('desp-societarias') },
+    { label: 'Despesas Financeiras',     totals: getSheetTotals('desp-financeiras') },
+        { label: 'Investimentos',             totals: getSheetTotals('investimentos') },
+  ];
+  const tR = Array(12).fill(0), tP = Array(12).fill(0);
+  GR.forEach(g => g.totals.forEach((v, m) => tR[m] += v));
+  GP.forEach(g => g.totals.forEach((v, m) => tP[m] += v));
+  const saldo = tR.map((v, m) => v + tP[m]);
+  const tRA = tR.reduce((a, b) => a + b, 0), tPA = tP.reduce((a, b) => a + b, 0), sA = tRA + tPA;
+  const fb = v => { const s = Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return v < 0 ? `(${s})` : s; };
+
+  document.getElementById('proj-summary').innerHTML = `
+    <div class="proj-card">
+      <div class="proj-card-eyebrow">Total Recebimentos (Anual)</div>
+      <div class="proj-card-value pos">R$ ${fb(tRA)}</div>
+      <div class="proj-card-sub">Soma das entradas projetadas</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-card-eyebrow">Total Saídas (Anual)</div>
+      <div class="proj-card-value neg">R$ ${fb(Math.abs(tPA))}</div>
+      <div class="proj-card-sub">Soma de todas as despesas</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-card-eyebrow">Saldo Líquido (Anual)</div>
+      <div class="proj-card-value ${sA >= 0 ? 'pos' : 'neg'}">R$ ${fb(sA)}</div>
+      <div class="proj-card-sub">Recebimentos menos saídas</div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-card-eyebrow">Melhor Mês</div>
+      <div class="proj-card-value neutral">${MONTHS_FULL[saldo.indexOf(Math.max(...saldo))]}</div>
+      <div class="proj-card-sub">R$ ${fb(Math.max(...saldo))} de saldo</div>
+    </div>`;
+
+  const mx = Math.max(...saldo.map(Math.abs), 1);
+  document.getElementById('saldo-bars').innerHTML = saldo.map((v, m) => {
+    const h = Math.round(Math.abs(v) / mx * 60);
+    const fv = v.toLocaleString('pt-BR', { notation: 'compact', maximumFractionDigits: 0 });
+    return `<div class="saldo-month">
+      <div class="saldo-month-label">${MONTHS[m]}</div>
+      <div class="saldo-month-bar-wrap"><div class="saldo-month-bar ${v >= 0 ? 'pos' : 'neg'}" style="height:${h}px"></div></div>
+      <div class="saldo-month-value">${v >= 0 ? '' : '-'}${fv}</div>
+    </div>`;
+  }).join('');
+
+  const hdr = `<th style="text-align:left;min-width:210px;background:rgba(1,30,60,.95);position:sticky;left:0;z-index:3">Categoria</th>`
+    + MONTHS.map(m => `<th style="background:rgba(1,30,60,.8)">${m}</th>`).join('');
+  ['proj-head-rec', 'proj-head-pag', 'proj-head-sal'].forEach(id => document.getElementById(id).innerHTML = hdr);
+
+  const rh = g => `<tr><td style="position:sticky;left:0;background:rgba(10,46,84,.85);border-right:1px solid rgba(168,204,168,.1);backdrop-filter:blur(4px)">${g.label}</td>${g.totals.map(v => `<td class="formatted-value">${fmt(v)}</td>`).join('')}</tr>`;
+
+  document.getElementById('proj-body-rec').innerHTML = GR.map(rh).join('') +
+    `<tr class="total-row"><td style="position:sticky;left:0;background:rgba(15,66,69,.4);border-right:1px solid rgba(168,204,168,.2);color:#A8CCA8;font-weight:700">TOTAL RECEBIMENTOS</td>${tR.map(v => `<td class="total-value ${v >= 0 ? 'pos' : 'neg'}">${fmt(v)}</td>`).join('')}</tr>`;
+
+  document.getElementById('proj-body-pag').innerHTML = GP.map(rh).join('') +
+    `<tr class="total-row"><td style="position:sticky;left:0;background:rgba(15,66,69,.4);border-right:1px solid rgba(168,204,168,.2);color:#e88;font-weight:700">TOTAL SAÍDAS</td>${tP.map(v => `<td class="total-value ${v >= 0 ? 'pos' : 'neg'}">${fmt(v)}</td>`).join('')}</tr>`;
+
+  document.getElementById('proj-body-sal').innerHTML =
+    `<tr><td style="position:sticky;left:0;background:rgba(10,46,84,.85);border-right:1px solid rgba(168,204,168,.1);backdrop-filter:blur(4px)">Saldo do Período</td>${saldo.map(v => `<td class="total-value ${v >= 0 ? 'pos' : 'neg'}">${fmt(v)}</td>`).join('')}</tr>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════════════════
+function switchTab(k) {
+  clearSelection();
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  [...document.querySelectorAll('.tab-btn')].find(b => b.getAttribute('onclick').includes(`'${k}'`))?.classList.add('active');
+  document.getElementById(`tab-${k}`)?.classList.add('active');
+  if (k === 'projecao') renderProjecao();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════════════════════
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg || '✓ Dados salvos';
+  t.className = 'saved-toast' + (isError ? ' error' : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SALVAR E RESTAURAR
+// ═══════════════════════════════════════════════════════════════════════════
+async function saveData() {
+  if (!GAS_URL) { showToast('⚠ URL não configurada', true); return; }
+  showToast('↑ Sincronizando com Google Sheets…');
+  setDbStatus('syncing', 'Sincronizando…');
+  try {
+    await dbPost('saveAllData', { stateJSON: JSON.stringify(state) });
+    setDbStatus('ok', 'Google Sheets ✓');
+    showToast('✓ Dados sincronizados com Google Sheets');
+  } catch(e) {
+    setDbStatus('error', 'Erro de sincronização');
+    showToast('⚠ Erro ao sincronizar: ' + e.message, true);
+  }
+}
+
+async function clearAll() {
+  if (!confirm('Restaurar todos os dados para os valores padrão?\nAlterações e categorias adicionadas serão perdidas.')) return;
+  state = buildDefaultState();
+  clearSelection();
+  Object.keys(SHEET_META).forEach(sk => renderSheet(sk));
+  renderProjecao();
+  showToast('↑ Restaurando dados no Google Sheets…');
+  setDbStatus('syncing', 'Restaurando…');
+  if (GAS_URL) {
+    try {
+      await dbPost('saveAllData', { stateJSON: JSON.stringify(state) });
+      setDbStatus('ok', 'Google Sheets ✓');
+      showToast('✓ Dados restaurados');
+    } catch(e) {
+      setDbStatus('error', 'Erro');
+      showToast('⚠ Erro ao restaurar: ' + e.message, true);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INICIALIZAÇÃO — Carrega dados do Google Sheets
+// ═══════════════════════════════════════════════════════════════════════════
+function finishInit() {
+  Object.keys(SHEET_META).forEach(sk => renderSheet(sk));
+  renderProjecao();
+  const overlay = document.getElementById('loading-overlay');
+  overlay.classList.add('hidden');
+  setTimeout(() => { overlay.style.display = 'none'; }, 500);
+}
+
+async function init() {
+  if (!GAS_URL) {
+    console.warn('[DFC] URL não configurada — modo offline');
+    setDbStatus('error', 'Modo offline');
+    state = buildDefaultState();
+    finishInit();
+    showToast('⚠ Modo offline — dados não persistidos', true);
+    return;
+  }
+
+  setDbStatus('syncing', 'Carregando Google Sheets…');
+  document.querySelector('.loading-text').textContent = 'Carregando dados do Google Sheets…';
+
+  try {
+    const res = await fetch(GAS_URL + '?action=getAllData');
+    const result = await res.text();
+    const loaded = JSON.parse(result);
+
+    if (loaded && loaded.error) throw new Error(loaded.error);
+
+    const hasData = Object.keys(loaded).some(k => loaded[k] && loaded[k].length > 0);
+
+    if (!hasData) {
+      // Primeira carga: semeia dados padrão no Google Sheets
+      setDbStatus('syncing', 'Inicializando dados padrão…');
+      document.querySelector('.loading-text').textContent = 'Inicializando planilha…';
+      state = buildDefaultState();
+      try {
+        await dbPost('saveAllData', { stateJSON: JSON.stringify(state) });
+        setDbStatus('ok', 'Google Sheets ✓');
+        finishInit();
+        showToast('✓ Dados padrão gravados no Google Sheets');
+      } catch(e) {
+        setDbStatus('error', 'Erro ao inicializar');
+        showToast('⚠ Erro ao gravar dados padrão: ' + e.message, true);
+        finishInit();
+      }
+    } else {
+      state = loaded;
+      migrateState(state);
+      sanitizeState(state);
+      setDbStatus('ok', 'Google Sheets ✓');
+      finishInit();
+      showToast('✓ Dados carregados do Google Sheets');
+    }
+  } catch(err) {
+    console.error('[DFC] Erro de conexão:', err);
+    setDbStatus('error', 'Erro de conexão');
+    showToast('⚠ Não foi possível conectar ao Google Sheets', true);
+    state = buildDefaultState();
+    finishInit();
+  }
+}
+
+// Inicia
+init();
+</script>
+</body>
+</html>
